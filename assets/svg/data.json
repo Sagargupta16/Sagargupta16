@@ -8,15 +8,15 @@
     "by_difficulty": {
       "Easy": [
         484,
-        978
+        979
       ],
       "Medium": [
         697,
-        2155
+        2160
       ],
       "Hard": [
         171,
-        996
+        998
       ]
     },
     "history": [
@@ -133,7 +133,7 @@
     "contributions": 7970,
     "commits": 5295,
     "prs": 2084,
-    "stars": 680,
+    "stars": 710,
     "repo_stars": {
       "PortFolio": 3,
       "ds-implementations": 5,
@@ -170,13 +170,13 @@
       "ledger-sync": 10,
       "stocksage-ai": 5,
       "InstagramLikesLeaderboard": 12,
-      "awesome-mcp-servers": 322,
+      "awesome-mcp-servers": 342,
       "deploy-guide": 3,
       "mcp-toolkit": 4,
       "agent-recipes": 4,
       "ai-git-hooks": 3,
-      "credly-badge-readme-action": 7,
-      "claude-cost-optimizer": 50,
+      "credly-badge-readme-action": 8,
+      "claude-cost-optimizer": 52,
       "claude-code-recipes": 9,
       "claude-skills": 5,
       "latex-resume": 3,
@@ -187,8 +187,8 @@
       "craftsmanship": 2,
       "kalchar": 4,
       "shared-workflows": 3,
-      "skillcheck": 5,
-      "itr-agent": 11,
+      "skillcheck": 6,
+      "itr-agent": 12,
       "sagas": 3,
       "orbit": 3,
       "kinfolk": 3,
@@ -198,26 +198,17 @@
       "readme-kit-action": 4,
       "agent-brain": 2,
       "svg-forge": 3,
-      "orrery": 10,
+      "orrery": 11,
       "zoetrope": 1,
-      "awesome-skills": 26,
+      "awesome-skills": 30,
       "foreman": 1,
       "confab": 0
     },
     "followers": 129,
-    "streak": 1,
+    "streak": 0,
     "longest": 84,
-    "active_days": 302,
+    "active_days": 296,
     "calendar": [
-      [
-        12,
-        20,
-        22,
-        14,
-        15,
-        8,
-        0
-      ],
       [
         63,
         4,
@@ -684,6 +675,9 @@
         0,
         0,
         1,
+        0
+      ],
+      [
         0
       ]
     ],
@@ -2195,35 +2189,35 @@
   },
   "oss_stars": {
     "NirmalScaria/le-git-graph": 5857,
-    "PrefectHQ/prefect": 24287,
-    "anthropics/skills": 204643,
-    "apache/airflow": 47847,
+    "PrefectHQ/prefect": 24291,
+    "anthropics/skills": 205027,
+    "apache/airflow": 47852,
     "aws-ia/terraform-aws-bedrock": 89,
     "aws-ia/terraform-aws-vpc": 114,
-    "awslabs/agent-plugins": 957,
-    "awslabs/mcp": 9993,
-    "axios/axios": 109538,
+    "awslabs/agent-plugins": 959,
+    "awslabs/mcp": 9997,
+    "axios/axios": 109563,
     "cloudposse/terraform-aws-tfstate-backend": 445,
     "expressjs/multer": 12090,
-    "feast-dev/feast": 7375,
+    "feast-dev/feast": 7377,
     "forem/selfhost": 1477,
-    "hashicorp/terraform-provider-aws": 11167,
-    "lucide-icons/lucide": 26296,
-    "modelcontextprotocol/servers": 92555,
+    "hashicorp/terraform-provider-aws": 11170,
+    "lucide-icons/lucide": 26320,
+    "modelcontextprotocol/servers": 92598,
     "terraform-aws-modules/terraform-aws-dynamodb-table": 118,
     "terraform-aws-modules/terraform-aws-atlantis": 556,
     "terraform-aws-modules/terraform-aws-s3-bucket": 591
   },
   "source_updated_at": {
-    "github": "2026-12-05T15:50:00+00:00",
-    "leetcode": "2026-12-05T15:49:54+00:00",
-    "portfolio": "2026-12-05T15:50:00+00:00",
-    "npm": "2026-12-05T15:50:12+00:00"
+    "github": "2026-12-06T15:51:21+00:00",
+    "leetcode": "2026-12-06T15:51:17+00:00",
+    "portfolio": "2026-12-06T15:51:22+00:00",
+    "npm": "2026-12-06T15:51:36+00:00"
   },
   "npm": {
-    "@sagargupta1610/orrery": 404,
-    "@sagargupta1610/skillcheck": 3796,
-    "bedrock-multi-model-mcp": 1617,
-    "itr-agent": 720
+    "@sagargupta1610/orrery": 411,
+    "@sagargupta1610/skillcheck": 3707,
+    "bedrock-multi-model-mcp": 1655,
+    "itr-agent": 740
   }
 }

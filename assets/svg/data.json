@@ -133,7 +133,7 @@
     "contributions": 7878,
     "commits": 5204,
     "prs": 2084,
-    "stars": 785,
+    "stars": 812,
     "repo_stars": {
       "PortFolio": 3,
       "ds-implementations": 5,
@@ -170,7 +170,7 @@
       "ledger-sync": 10,
       "stocksage-ai": 5,
       "InstagramLikesLeaderboard": 12,
-      "awesome-mcp-servers": 411,
+      "awesome-mcp-servers": 436,
       "deploy-guide": 3,
       "mcp-toolkit": 4,
       "agent-recipes": 4,
@@ -200,7 +200,7 @@
       "svg-forge": 3,
       "orrery": 11,
       "zoetrope": 1,
-      "awesome-skills": 35,
+      "awesome-skills": 37,
       "foreman": 1,
       "confab": 0
     },
@@ -678,6 +678,7 @@
         0
       ],
       [
+        0,
         0,
         0,
         0,
@@ -2192,35 +2193,35 @@
   },
   "oss_stars": {
     "NirmalScaria/le-git-graph": 5855,
-    "PrefectHQ/prefect": 24303,
-    "anthropics/skills": 206342,
-    "apache/airflow": 47879,
+    "PrefectHQ/prefect": 24311,
+    "anthropics/skills": 206745,
+    "apache/airflow": 47887,
     "aws-ia/terraform-aws-bedrock": 89,
     "aws-ia/terraform-aws-vpc": 114,
-    "awslabs/agent-plugins": 963,
-    "awslabs/mcp": 10013,
-    "axios/axios": 109472,
+    "awslabs/agent-plugins": 964,
+    "awslabs/mcp": 10017,
+    "axios/axios": 109468,
     "cloudposse/terraform-aws-tfstate-backend": 445,
     "expressjs/multer": 12087,
-    "feast-dev/feast": 7386,
+    "feast-dev/feast": 7390,
     "forem/selfhost": 1478,
-    "hashicorp/terraform-provider-aws": 11174,
-    "lucide-icons/lucide": 26408,
-    "modelcontextprotocol/servers": 92694,
+    "hashicorp/terraform-provider-aws": 11176,
+    "lucide-icons/lucide": 26430,
+    "modelcontextprotocol/servers": 92726,
     "terraform-aws-modules/terraform-aws-dynamodb-table": 118,
     "terraform-aws-modules/terraform-aws-atlantis": 556,
     "terraform-aws-modules/terraform-aws-s3-bucket": 591
   },
   "source_updated_at": {
-    "github": "2026-12-09T21:27:46+00:00",
-    "leetcode": "2026-12-09T21:27:42+00:00",
-    "portfolio": "2026-12-09T21:27:47+00:00",
-    "npm": "2026-12-09T21:28:01+00:00"
+    "github": "2026-12-10T23:15:30+00:00",
+    "leetcode": "2026-12-10T23:15:26+00:00",
+    "portfolio": "2026-12-10T23:15:30+00:00",
+    "npm": "2026-12-10T23:15:42+00:00"
   },
   "npm": {
-    "@sagargupta1610/orrery": 414,
-    "@sagargupta1610/skillcheck": 3781,
-    "bedrock-multi-model-mcp": 1656,
-    "itr-agent": 766
+    "@sagargupta1610/orrery": 408,
+    "@sagargupta1610/skillcheck": 3784,
+    "bedrock-multi-model-mcp": 1665,
+    "itr-agent": 775
   }
 }

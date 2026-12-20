@@ -8,15 +8,15 @@
     "by_difficulty": {
       "Easy": [
         484,
-        980
+        982
       ],
       "Medium": [
         697,
-        2162
+        2166
       ],
       "Hard": [
         171,
-        1001
+        1003
       ]
     },
     "history": [
@@ -133,7 +133,7 @@
     "contributions": 7726,
     "commits": 5053,
     "prs": 2083,
-    "stars": 1067,
+    "stars": 1099,
     "repo_stars": {
       "PortFolio": 3,
       "ds-implementations": 5,
@@ -170,7 +170,7 @@
       "ledger-sync": 10,
       "stocksage-ai": 6,
       "InstagramLikesLeaderboard": 12,
-      "awesome-mcp-servers": 663,
+      "awesome-mcp-servers": 694,
       "deploy-guide": 3,
       "mcp-toolkit": 4,
       "agent-recipes": 5,
@@ -200,24 +200,15 @@
       "svg-forge": 4,
       "orrery": 11,
       "zoetrope": 1,
-      "awesome-skills": 53,
+      "awesome-skills": 54,
       "foreman": 1,
       "confab": 0
     },
-    "followers": 128,
+    "followers": 129,
     "streak": 0,
     "longest": 84,
-    "active_days": 290,
+    "active_days": 284,
     "calendar": [
-      [
-        26,
-        10,
-        14,
-        51,
-        26,
-        1,
-        0
-      ],
       [
         13,
         9,
@@ -684,6 +675,9 @@
         0,
         0,
         0,
+        0
+      ],
+      [
         0
       ]
     ],
@@ -2195,35 +2189,35 @@
   },
   "oss_stars": {
     "NirmalScaria/le-git-graph": 5850,
-    "PrefectHQ/prefect": 24351,
-    "anthropics/skills": 209697,
-    "apache/airflow": 47986,
+    "PrefectHQ/prefect": 24359,
+    "anthropics/skills": 210063,
+    "apache/airflow": 47995,
     "aws-ia/terraform-aws-bedrock": 89,
     "aws-ia/terraform-aws-vpc": 114,
     "awslabs/agent-plugins": 967,
-    "awslabs/mcp": 10040,
-    "axios/axios": 109512,
+    "awslabs/mcp": 10042,
+    "axios/axios": 109530,
     "cloudposse/terraform-aws-tfstate-backend": 445,
     "expressjs/multer": 12090,
-    "feast-dev/feast": 7403,
-    "forem/selfhost": 1479,
-    "hashicorp/terraform-provider-aws": 11184,
-    "lucide-icons/lucide": 26612,
-    "modelcontextprotocol/servers": 93010,
+    "feast-dev/feast": 7405,
+    "forem/selfhost": 1480,
+    "hashicorp/terraform-provider-aws": 11182,
+    "lucide-icons/lucide": 26625,
+    "modelcontextprotocol/servers": 93024,
     "terraform-aws-modules/terraform-aws-dynamodb-table": 118,
     "terraform-aws-modules/terraform-aws-atlantis": 556,
     "terraform-aws-modules/terraform-aws-s3-bucket": 591
   },
   "source_updated_at": {
-    "github": "2026-12-19T12:37:06+00:00",
-    "leetcode": "2026-12-19T12:37:03+00:00",
-    "portfolio": "2026-12-19T12:37:07+00:00",
-    "npm": "2026-12-19T12:37:24+00:00"
+    "github": "2026-12-20T12:43:07+00:00",
+    "leetcode": "2026-12-20T12:43:03+00:00",
+    "portfolio": "2026-12-20T12:43:08+00:00",
+    "npm": "2026-12-20T12:43:26+00:00"
   },
   "npm": {
-    "@sagargupta1610/orrery": 453,
-    "@sagargupta1610/skillcheck": 2995,
-    "bedrock-multi-model-mcp": 1500,
-    "itr-agent": 398
+    "@sagargupta1610/orrery": 456,
+    "@sagargupta1610/skillcheck": 2938,
+    "bedrock-multi-model-mcp": 1505,
+    "itr-agent": 401
   }
 }

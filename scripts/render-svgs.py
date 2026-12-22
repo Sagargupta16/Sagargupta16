@@ -186,7 +186,7 @@ MILESTONES = [
     ("2021", "MCA", "NIT Warangal", "Warangal, India", "study"),
     ("2023", "Software Developer Intern", "Ikarus-3D", "Mohali, India", "work"),
     ("2024", "ProServe Intern", "AWS", "Hyderabad, India", "work"),
-    ("2024", "ProServe (Cloud Consultant)", "AWS", "Hyderabad, India", "work"),
+    ("2024", "ProServe (Cloud Consultant)", "AWS", "Bengaluru, India", "work"),
 ]
 DISCLAIMER = (
     "Personal projects and opinions are my own and do not represent Amazon or AWS."
@@ -196,7 +196,7 @@ DISCLAIMER = (
 # portfolio's experience.json and the resume: short on tight cards, long in text.
 AWS_TITLE = "ProServe (Cloud Consultant) - DevOps/MLOps"
 AWS_TITLE_LONG = f"{AWS_TITLE} at AWS"
-LOCATION = "Hyderabad, India"
+LOCATION = "Bengaluru, India"
 HERO_GREETING = "Hi, I am"
 CAREER_START = (2024, 8)  # full time at AWS since August 2024
 # Shown in the hero when the portfolio has no hero_taglines.

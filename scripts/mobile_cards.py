@@ -496,6 +496,7 @@ def cert_issuer(name: str) -> str:
 # of the client is never used.
 PROGRAMS = {"sme program": "MLOps SME Program"}
 CUSTOMER_LABELS = {
+    "Sep 2024": "Global financial services customer",
     "Oct 2024": "Global financial services customer",
     "Aug 2025": "Financial market infrastructure customer",
     "Feb 2026": "Enterprise customer",

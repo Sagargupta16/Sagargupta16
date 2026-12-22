@@ -712,7 +712,7 @@ class ContextTests(unittest.TestCase):
         self.assertEqual(ctx["today"], "2026-11-13")
         self.assertEqual(ctx["aws_title"], "ProServe (Cloud Consultant) - DevOps/MLOps")
         self.assertEqual(ctx["aws_title_long"], ctx["aws_title"] + " at AWS")
-        self.assertEqual(ctx["location"], "Hyderabad, India")
+        self.assertEqual(ctx["location"], "Bengaluru, India")
         self.assertEqual(ctx["greeting"], "Hi, I am")
         self.assertEqual(ctx["years_at_aws"], 2)
         self.assertEqual(

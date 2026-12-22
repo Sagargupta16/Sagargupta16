@@ -130,10 +130,10 @@
     ]
   },
   "github": {
-    "contributions": 7662,
-    "commits": 4976,
-    "prs": 2094,
-    "stars": 1156,
+    "contributions": 7680,
+    "commits": 4986,
+    "prs": 2102,
+    "stars": 1157,
     "repo_stars": {
       "PortFolio": 3,
       "ds-implementations": 5,
@@ -170,7 +170,7 @@
       "ledger-sync": 10,
       "stocksage-ai": 6,
       "InstagramLikesLeaderboard": 12,
-      "awesome-mcp-servers": 747,
+      "awesome-mcp-servers": 748,
       "deploy-guide": 3,
       "mcp-toolkit": 4,
       "agent-recipes": 5,
@@ -680,13 +680,13 @@
       [
         0,
         21,
-        44
+        62
       ]
     ],
     "languages": [
       [
         "TypeScript",
-        48.9,
+        48.8,
         "#3178c6"
       ],
       [
@@ -719,12 +719,12 @@
   "portfolio": {
     "engagements": [
       {
-        "when": "Oct 2024 to Aug 2025",
+        "when": "Sep 2024 to Oct 2025",
         "client": "Global financial services customer",
         "role": "DevOps Consultant",
         "stack": [
           "Terraform",
-          "tftest",
+          "terraform test",
           "PyTest",
           "EventBridge",
           "CloudWatch",
@@ -734,17 +734,17 @@
         "ongoing": false,
         "start": [
           2024,
-          10
+          9
         ],
         "end": [
           2025,
-          8
+          10
         ]
       },
       {
         "when": "Jun 2025 to Aug 2025",
         "client": "MLOps SME Program",
-        "role": "Medical Image Classification MLOps Pipeline",
+        "role": "Image Classification MLOps Pipeline",
         "stack": [
           "SageMaker",
           "CloudWatch",
@@ -765,7 +765,7 @@
         ]
       },
       {
-        "when": "Aug 2025 to Nov 2025",
+        "when": "Aug 2025 to Dec 2025",
         "client": "Financial market infrastructure customer",
         "role": "DevOps Consultant",
         "stack": [
@@ -781,7 +781,7 @@
         ],
         "end": [
           2025,
-          11
+          12
         ]
       },
       {
@@ -834,6 +834,11 @@
       }
     ],
     "achievements": [
+      {
+        "title": "Built internal AI agents that make other builders' work easier and faster; one has 800+ active users across Amazon",
+        "type": "program",
+        "year": "2026"
+      },
       {
         "title": "AWS Professional Services MLOps SME program graduate",
         "type": "program",
@@ -944,29 +949,29 @@
       {
         "repo": "forem/selfhost",
         "stars": 1480,
-        "title": "Fix AWS Ansible deploy + Elastic IP allocation",
+        "title": "Fix AWS Ansible deploy and Elastic IP allocation",
         "url": "https://github.com/forem/selfhost/pull/91",
         "status": "closed",
         "note": "Community confirmed working. Maintainers left Forem before review."
       },
       {
         "repo": "anthropics/skills",
-        "stars": 191665,
-        "title": "Fix: extract procedures into references to fit truncation limit",
+        "stars": 210588,
+        "title": "Extract procedures into references to fit truncation limit",
         "url": "https://github.com/anthropics/skills/pull/941",
         "status": "open"
       },
       {
         "repo": "anthropics/skills",
-        "stars": 191665,
-        "title": "Fix: merge duplicate plugins to prevent double skill loading",
+        "stars": 210588,
+        "title": "Merge duplicate plugins to prevent double skill loading",
         "url": "https://github.com/anthropics/skills/pull/942",
         "status": "open"
       },
       {
         "repo": "awslabs/agent-plugins",
         "stars": 924,
-        "title": "Fix: check file extension before defusedxml dependency",
+        "title": "Check file extension before defusedxml dependency",
         "url": "https://github.com/awslabs/agent-plugins/pull/132",
         "merged_at": "2026-04-30",
         "status": "merged"
@@ -981,7 +986,7 @@
       },
       {
         "repo": "lucide-icons/lucide",
-        "stars": 25125,
+        "stars": 26668,
         "title": "Support kebab-case icon-node prop on Vue Icon component",
         "url": "https://github.com/lucide-icons/lucide/pull/4512",
         "merged_at": "2026-07-09",
@@ -1018,7 +1023,7 @@
       },
       {
         "repo": "anthropics/skills",
-        "stars": 191665,
+        "stars": 210588,
         "title": "Correct path in package_skill.py docstring",
         "url": "https://github.com/anthropics/skills/pull/939",
         "status": "open"
@@ -1101,7 +1106,7 @@
     "featured": [
       {
         "title": "SageMaker Image Classification MLOps",
-        "description": "Published as a solution under aws-samples (MIT-0) - an end-to-end, production-shaped MLOps pipeline for image classification on Amazon SageMaker, declared entirely in Terraform across 86 files and 13 reusable modules. Event-driven ingestion, multi-architecture training behind hard clinical quality gates, human-approved governed deployment, and a closed drift-to-retrain loop. The worked example classifies medical images, but the architecture is domain-agnostic.",
+        "description": "Published as a solution under aws-samples (MIT-0): an end-to-end MLOps pipeline for image classification on Amazon SageMaker, declared entirely in Terraform across 4 stacks and 13 reusable modules. Event-driven ingestion, multi-architecture training behind hard quality gates, human-approved deployment, and a closed drift-to-retrain loop. It works with any labeled images: put two classes in two folders and choose the positive one.",
         "date": "July 2026",
         "tools_tech": [
           "Terraform",
@@ -1121,7 +1126,7 @@
       },
       {
         "title": "AWS Organizations Governance on Control Tower",
-        "description": "Published as a solution under aws-samples (MIT-0), the second after the SageMaker MLOps sample - a Terraform governance layer for AWS Organizations on top of an existing Control Tower landing zone. It declares the OU hierarchy, six Organizations policy types, Control Tower baselines and controls, and delegated administrators for 15 AWS services, all from the management account.",
+        "description": "Published as a solution under aws-samples (MIT-0), the second after the SageMaker MLOps sample: a Terraform governance layer for AWS Organizations on top of an existing Control Tower landing zone. It declares the OU hierarchy, six Organizations policy types, Control Tower baselines and controls, and delegated administrators for 14 AWS services, all from the management account.",
         "date": "September 2026",
         "tools_tech": [
           "Terraform",
@@ -1140,7 +1145,7 @@
       },
       {
         "title": "AgentCore Harness Agent with Governed MCP Tools",
-        "description": "Published as a solution under aws-samples (MIT-0), the third sample - a skills-based AI agent hosted on the Amazon Bedrock AgentCore harness and deployed entirely with Terraform. Its tools run as an MCP server on AgentCore Runtime behind AgentCore Gateway, where a default-deny Cedar policy allows only the listed tools and callers, so Claude Code, Codex and Kiro can call them directly or hand a whole request to the hosted agent.",
+        "description": "Published as a solution under aws-samples (MIT-0), the third sample: a skills-based AI agent hosted on the Amazon Bedrock AgentCore harness and deployed entirely with Terraform. Its tools run as an MCP server on AgentCore Runtime behind AgentCore Gateway, where a default-deny Cedar policy allows only the listed tools and callers, so Claude Code, Codex and Kiro can call them directly or hand a whole request to the hosted agent.",
         "date": "October 2026",
         "tools_tech": [
           "Terraform",
@@ -1159,7 +1164,7 @@
       },
       {
         "title": "Kalchar",
-        "description": "Production folk-art portfolio and commission site for a traditional artist - Madhubani, Pichwai, Lippan, and Gond artwork gallery with a buy filter, events, workshops, custom orders, and a server-rendered admin panel. Public pages are static, catalog lives in Neon Postgres behind a single data seam, and artwork images are served from Cloudflare R2.",
+        "description": "Production portfolio and commission site for a traditional folk artist. It has a gallery of Madhubani, Pichwai, Lippan and Gond artwork with a buy filter, events, workshops, custom orders and a server-rendered admin panel. Public pages are static, the catalog lives in Neon Postgres, and artwork images are served from Cloudflare R2.",
         "date": "May 2026",
         "tools_tech": [
           "Next.js 16",
@@ -1178,7 +1183,7 @@
       },
       {
         "title": "GitScope",
-        "description": "A Chrome extension plus web dashboard that adds deep GitHub profile insights - 9-stat grid, coding personality badges, language breakdown, activity heatmap, contribution donut, repo growth timeline, profile comparison, and a leaderboard across everyone you follow. Published on the Chrome Web Store with GitHub OAuth for traffic analytics.",
+        "description": "A Chrome extension and web dashboard that add insights to GitHub profiles: a 9-stat grid, coding personality badges, language breakdown, activity heatmap, contribution donut, repo growth timeline, profile comparison, and a leaderboard across everyone you follow. Published on the Chrome Web Store with GitHub sign-in for traffic analytics.",
         "date": "March 2026",
         "tools_tech": [
           "JavaScript",
@@ -1196,8 +1201,8 @@
       },
       {
         "title": "Ledger Sync",
-        "description": "A self-hosted personal finance dashboard with an AI chatbot that uses 15 read-only tool calls to answer questions about your spending, trends, tax, and goals. Upload Excel/CSV bank statements, get SHA-256 deduplication, 50/30/20 budgeting, bill calendar, GST analysis, subscription tracking, year-in-review, FIRE planning (Lean/Barista/Standard/Fat), India FY tax estimation, Sankey cash flow, and a Financial Health Score across 8 metrics.",
-        "date": "July 2026",
+        "description": "A self-hosted personal finance dashboard with an AI assistant that uses 19 read-only tools to answer questions about your spending, trends, tax, and goals. Upload Excel or CSV bank statements and get SHA-256 deduplication, 50/30/20 budgeting, bill calendar, GST analysis, subscription tracking, year-in-review, FIRE planning (Lean/Barista/Standard/Fat), India FY tax estimation, Sankey cash flow, and a Financial Health Score across 8 metrics.",
+        "date": "January 2026",
         "tools_tech": [
           "TypeScript",
           "React 19",
@@ -1205,7 +1210,7 @@
           "Neon PostgreSQL",
           "SQLite",
           "Tailwind CSS",
-          "AWS Bedrock",
+          "Amazon Bedrock",
           "OpenAI",
           "Anthropic"
         ],
@@ -1216,7 +1221,7 @@
       },
       {
         "title": "LeetCode Rating Predictor",
-        "description": "Full-stack LeetCode contest rating predictor using a Dense neural network trained on 121K+ contest records, featuring a FastAPI backend with LeetCode GraphQL integration and a React glassmorphism frontend.",
+        "description": "Full-stack LeetCode contest rating predictor using a Dense neural network trained on 242K+ contest records, served by a FastAPI backend that reads LeetCode GraphQL, with a React glassmorphism frontend.",
         "date": "December 2023",
         "tools_tech": [
           "Python",
@@ -1233,8 +1238,8 @@
         "card_summary": null
       },
       {
-        "title": "Blue Green AWS Terraform",
-        "description": "A comprehensive Infrastructure as Code solution for implementing Blue-Green deployment on AWS using Terraform, providing a complete CI/CD pipeline with zero-downtime deployments across ECS on EC2, ALB, CodePipeline, and KMS-encrypted artifacts.",
+        "title": "Blue-Green AWS Terraform",
+        "description": "Terraform for blue-green deployment on AWS: a complete CI/CD pipeline with zero-downtime releases to ECS on EC2 behind an ALB, built on CodePipeline with KMS-encrypted artifacts.",
         "date": "July 2025",
         "tools_tech": [
           "Terraform",
@@ -1251,7 +1256,7 @@
       },
       {
         "title": "Instagram Likes Leaderboard",
-        "description": "A browser-based tool with three modes - Likes Leaderboard, Stats Dashboard, and Follower Analysis - that scans your Instagram posts and surfaces your biggest fans, ghost followers, non-mutuals, and engagement metrics. No downloads or sign-ups required.",
+        "description": "A browser-based tool with three modes: Likes Leaderboard, Stats Dashboard and Follower Analysis. It scans your Instagram posts and shows your most frequent likers, ghost followers, non-mutual follows and engagement metrics, with no download or sign-up.",
         "date": "February 2026",
         "tools_tech": [
           "TypeScript",
@@ -1267,7 +1272,7 @@
       },
       {
         "title": "Personal Portfolio",
-        "description": "This site - a minimal dark developer portfolio with an ambient aurora background, project cards with an animated SVG cover scene for every project, and a fully data-driven JSON architecture. Built with React 19, Vite 8, Tailwind CSS v4, Motion, and Lenis smooth scroll.",
+        "description": "This site: a minimal dark developer portfolio with an ambient aurora background, project cards with an animated SVG cover scene for every project, and all content driven by JSON files. Built with React 19, Vite 8, Tailwind CSS v4, Motion, and Lenis smooth scroll.",
         "date": "October 2022",
         "tools_tech": [
           "React 19",
@@ -1284,8 +1289,8 @@
       },
       {
         "title": "SelfHub",
-        "description": "A Model Context Protocol (MCP) server that acts as your personal digital memory hub - store notes, preferences, code snippets, tasks, and any info from any MCP-enabled AI assistant (Claude Desktop, VS Code Copilot). Your personal knowledge base travels with you across AI conversations.",
-        "date": "March 2025",
+        "description": "A Model Context Protocol (MCP) server that gives AI assistants a shared personal memory. Store notes, preferences, code snippets and tasks from any MCP client, such as Claude Desktop or VS Code Copilot, and recall them in later conversations.",
+        "date": "November 2025",
         "tools_tech": [
           "TypeScript",
           "MCP",
@@ -1302,7 +1307,7 @@
     "community": [
       {
         "title": "orrery",
-        "description": "Animated architecture and system design diagrams from one YAML spec, with 18,300 icons, including the official AWS, Azure, Google Cloud, Kubernetes, GitHub and IBM sets. The Eclipse Layout Kernel places nested boundaries and routes edges, packets travel every edge and numbered steps play in order, and one spec renders to SVG, PNG, editable draw.io, a React component and an HTML viewer. Ships as an Agent Skill and Claude Code plugin.",
+        "description": "Animated architecture and system design diagrams from one YAML spec, with 18,600+ icons, including the official AWS, Azure, Google Cloud, Kubernetes, GitHub and IBM sets. The Eclipse Layout Kernel places nested boundaries and routes edges, an optional animation sends packets along every edge, and one spec renders to SVG, PNG, editable draw.io, a React component and an HTML viewer. Ships as an Agent Skill and Claude Code plugin.",
         "tools_tech": [
           "TypeScript",
           "ELK",
@@ -1343,7 +1348,7 @@
       },
       {
         "title": "Shared Workflows",
-        "description": "Seven reusable GitHub Actions workflows that 11 of my repos call with a one-line uses: reference instead of copying CI. Node and Python CI, GitHub Pages deploys, Docker builds with a Trivy scan, dependency and filesystem security scans, Terraform checks with Checkov, and tag-triggered releases.",
+        "description": "Seven reusable GitHub Actions workflows that 10 of my active repos call with a one-line uses: reference instead of copying CI. Node and Python CI, GitHub Pages deploys, Docker builds with a Trivy scan, dependency and filesystem security scans, Terraform checks with Checkov, and tag-triggered releases.",
         "tools_tech": [
           "GitHub Actions",
           "Trivy",
@@ -1370,7 +1375,7 @@
         "title": "LeetCode Card Action",
         "description": "A GitHub Action that renders an animated LeetCode card as an SVG in your own repo. Contest rating history is drawn as a line with the peak marked, next to the contest badge, current rating, top percentage, and problems solved by difficulty. Published on the GitHub Marketplace.",
         "tools_tech": [
-          "Python 3.13",
+          "Python 3.15",
           "GitHub Actions",
           "LeetCode GraphQL",
           "SVG"
@@ -1404,7 +1409,7 @@
       },
       {
         "title": "skillcheck",
-        "description": "Conformance suite for Agent Skills (SKILL.md), published on npm. Linters check syntax; skillcheck checks reality: 36 rules with exact skills-ref parity, a 19-field client-extension registry across 3 runtimes (Claude Code, Copilot, Cursor), structure and reference validation, SARIF output, and a drop-in GitHub Action listed on the GitHub Marketplace.",
+        "description": "Conformance suite for Agent Skills (SKILL.md), published on npm. It has 36 rules with exact skills-ref parity, a 19-field client-extension registry across 3 runtimes (Claude Code, Copilot, Cursor), structure and reference validation, SARIF output, and a GitHub Action listed on the GitHub Marketplace.",
         "tools_tech": [
           "TypeScript",
           "Node.js",
@@ -1417,10 +1422,10 @@
       },
       {
         "title": "ITR Agent",
-        "description": "Local-first MCP server that walks you through filing an Indian income tax return, published on npm. 12 tools spanning form selection, deterministic computation, old-vs-new regime comparison, advance tax planning, and document parsing - all on your machine. The LLM never does arithmetic; every number comes from a versioned, auditable rule pack. Works with Claude Desktop, Claude Code, and any MCP client.",
+        "description": "Local-first MCP server that walks you through filing an Indian income tax return, published on npm. 16 tools spanning form selection, deterministic computation, old-vs-new regime comparison, advance tax planning, and document parsing, all on your machine. The LLM never does arithmetic; every number comes from a versioned, auditable rule pack. Works with Claude Desktop, Claude Code, and any MCP client.",
         "tools_tech": [
           "TypeScript",
-          "MCP Protocol",
+          "MCP",
           "Node.js",
           "npm"
         ],
@@ -1429,7 +1434,7 @@
       },
       {
         "title": "Claude Skills",
-        "description": "Custom Claude Code plugin marketplace with 16 curated plugins covering dev workflow, Docker, dependency audits, refactoring, git workflows, open source contributions, Python clean code, animation, and more, plus svg-forge listed from its own repo. Installable via /plugin marketplace.",
+        "description": "A Claude Code plugin marketplace with 16 plugins for development workflow, Docker, dependency audits, refactoring, git, open source contributions, Python clean code and animation, plus four listed from their own repos (svg-forge, orrery, foreman and zoetrope). Installable via /plugin marketplace.",
         "tools_tech": [
           "Claude Code",
           "Plugin Marketplace",
@@ -1442,7 +1447,7 @@
       },
       {
         "title": "Claude Cost Optimizer",
-        "description": "Installable Claude Code plugin with a cost-mode skill for concise responses, model routing, budget hooks, and efficient workflow patterns, plus claude-rate, a local CLI that grades a project, your ~/.claude setup, and 30 days of real usage. Includes web-based Repo Analyzer, Cost Calculator, and Badge Checker tools.",
+        "description": "Claude Code plugin with a cost-mode skill for concise responses, model routing and efficient workflow patterns, plus ready-to-wire budget hooks and claude-rate, a local CLI that grades a project, your ~/.claude setup, and 30 days of real usage. Includes web-based Repo Analyzer, Cost Calculator, and Badge Checker tools.",
         "tools_tech": [
           "Claude Code",
           "Plugin Marketplace",
@@ -1456,11 +1461,11 @@
       },
       {
         "title": "Bedrock Multi-Model MCP",
-        "description": "MCP server for AWS Bedrock - text, image, video generation, and embeddings across Llama 4, Mistral, Nova, Cohere, DeepSeek, Qwen, GPT-OSS, Stability AI, Luma, and Claude. Use any Bedrock model from Claude Code or any MCP client. Supports bearer token auth and side-by-side model comparison.",
+        "description": "MCP server for Amazon Bedrock: text, image generation and editing, video and embeddings from any MCP client. 30+ text models from 10+ providers, including Claude, GPT, Nova, Mistral, Qwen, DeepSeek, Gemma and Grok, with side-by-side comparison, blind judging and bearer token auth.",
         "tools_tech": [
           "TypeScript",
-          "MCP Protocol",
-          "AWS Bedrock",
+          "MCP",
+          "Amazon Bedrock",
           "Converse API",
           "Stability AI",
           "Luma Ray 2"
@@ -1470,10 +1475,10 @@
       },
       {
         "title": "MCP Toolkit",
-        "description": "Reusable utilities and middleware for building MCP servers, in beta. Drop-in packages for the TypeScript SDK covering auth, caching, rate limiting, logging, and CORS - so you stop reimplementing the same plumbing for every MCP server. Not on npm yet, so it builds from source.",
+        "description": "Reusable utilities and middleware for building MCP servers, in beta. Packages for the TypeScript SDK cover auth, caching, rate limiting, logging and CORS, so each new server does not reimplement them. Not on npm yet; it builds from source.",
         "tools_tech": [
           "TypeScript",
-          "MCP Protocol",
+          "MCP",
           "Node.js",
           "npm workspaces"
         ],
@@ -1482,11 +1487,11 @@
       },
       {
         "title": "Claude Code Recipes",
-        "description": "47 copy-paste recipes for Claude Code covering 15 commands, 9 subagents, 5 hooks, skills, workflows, CLAUDE.md templates, and MCP configs. Every recipe works out of the box - just drop into your .claude/ folder and use immediately.",
+        "description": "49 copy-paste recipes for Claude Code covering 15 commands, 9 subagents, 7 hooks, skills, workflows, CLAUDE.md templates, and MCP configs. Copy a recipe into your .claude/ folder to use it.",
         "tools_tech": [
           "Claude Code",
           "AI Agents",
-          "MCP Protocol",
+          "MCP",
           "Automation"
         ],
         "github": "https://github.com/Sagargupta16/claude-code-recipes",
@@ -1494,9 +1499,9 @@
       },
       {
         "title": "Awesome MCP Servers",
-        "description": "A curated [awesome] list of Model Context Protocol servers, frameworks, clients, tutorials, and community resources - covering data, developer tools, cloud, productivity, search, AI/ML, finance, and observability.",
+        "description": "A curated awesome list of Model Context Protocol servers, frameworks, clients, tutorials, and community resources, covering data, developer tools, cloud, productivity, search, AI/ML, finance, and observability.",
         "tools_tech": [
-          "MCP Protocol",
+          "MCP",
           "AI Agents",
           "Curated List"
         ],
@@ -1505,7 +1510,7 @@
       },
       {
         "title": "Deploy Guide",
-        "description": "Step-by-step deployment guides for every platform - 38 guides, 13 platforms, 14 frameworks, 6 databases. Covers GitHub Pages, Vercel, Render, Railway, Fly.io, Netlify, Cloudflare Pages, AWS ECS, DigitalOcean, and more.",
+        "description": "38 step-by-step deployment guides covering 13 platforms, 14 frameworks and 6 databases. Platforms include GitHub Pages, Vercel, Render, Railway, Fly.io, Netlify, Cloudflare Pages, AWS ECS and DigitalOcean.",
         "tools_tech": [
           "DevOps",
           "AWS",
@@ -1519,7 +1524,7 @@
       },
       {
         "title": "Agent Recipes",
-        "description": "Copy-paste AI agent workflows for real-world developer tasks - code review, testing, migrations, documentation, security scanning, and deployment automation. Works with Claude Code, Cursor, Aider, or any AI coding assistant.",
+        "description": "Copy-paste AI agent workflows for common developer tasks: code review, testing, migrations, documentation, security scanning, and deployment automation. Works with Claude Code, Cursor, Aider, or any AI coding assistant.",
         "tools_tech": [
           "AI Agents",
           "Claude Code",
@@ -1531,7 +1536,7 @@
       },
       {
         "title": "AI Git Hooks",
-        "description": "AI-powered git hooks that review code, generate commit messages, catch bugs, and scan for security issues before you push. Drop-in hooks using Claude, OpenAI, or local Ollama for every stage of your git workflow.",
+        "description": "AI git hooks that review code, generate commit messages, catch bugs, and scan for security issues before you push. The hooks run on Claude, OpenAI or a local Ollama model, from pre-commit to pre-push.",
         "tools_tech": [
           "Git Hooks",
           "Claude",
@@ -1544,9 +1549,9 @@
       },
       {
         "title": "Credly Badge README Action",
-        "description": "A GitHub Action that auto-syncs your Credly certifications and badges to your GitHub profile README - no more manual updates when you earn a new cert. Categorizes badges into Industry Certifications, Professional/Partner, and Knowledge/Learning with non-destructive HTML-marker updates. Since v1.1.0 an SVG card mode (output readme, svg, or both) draws every badge into one animated SVG card in two or three groups, and since v1.2.0 the card inlines its badges as WebP at under a third of the old size.",
+        "description": "A GitHub Action that auto-syncs your Credly certifications and badges to your GitHub profile README. It groups badges into Industry Certifications, Professional/Partner and Knowledge/Learning, and only edits the text between its HTML markers. An SVG card mode draws every badge into one animated card in two or three groups.",
         "tools_tech": [
-          "Python 3.13",
+          "Python 3.15",
           "GitHub Actions",
           "Credly API",
           "Markdown",
@@ -1572,10 +1577,10 @@
         "date": "September 2021 - July 2024",
         "cgpa": "8.38",
         "achievements": [
-          "Passed with First Division with Distinction",
+          "First Division with Distinction",
           "NIMCET AIR 208 (Sep 2021)",
           "Class Representative, MCA Final Year (Aug 2023 - Jun 2024)",
-          "Additional Secretary, CSEA - NITW (Aug 2023 - Jun 2024)"
+          "Additional Secretary, CSEA, NIT Warangal (Aug 2023 - Jun 2024)"
         ]
       },
       {
@@ -1615,9 +1620,9 @@
         "top_percentage": "1.1%",
         "url": "https://leetcode.com/u/Sagargupta1610/",
         "solved_by_difficulty": {
-          "easy": 485,
-          "medium": 694,
-          "hard": 170
+          "easy": 484,
+          "medium": 697,
+          "hard": 171
         },
         "rating_history": [
           [
@@ -2192,29 +2197,29 @@
   "oss_stars": {
     "NirmalScaria/le-git-graph": 5850,
     "PrefectHQ/prefect": 24366,
-    "anthropics/skills": 210589,
-    "apache/airflow": 48016,
+    "anthropics/skills": 210599,
+    "apache/airflow": 48017,
     "aws-ia/terraform-aws-bedrock": 89,
     "aws-ia/terraform-aws-vpc": 114,
     "awslabs/agent-plugins": 970,
-    "awslabs/mcp": 10053,
-    "axios/axios": 109522,
+    "awslabs/mcp": 10054,
+    "axios/axios": 109526,
     "cloudposse/terraform-aws-tfstate-backend": 445,
     "expressjs/multer": 12092,
     "feast-dev/feast": 7407,
     "forem/selfhost": 1480,
     "hashicorp/terraform-provider-aws": 11182,
-    "lucide-icons/lucide": 26668,
+    "lucide-icons/lucide": 26670,
     "modelcontextprotocol/servers": 93066,
     "terraform-aws-modules/terraform-aws-dynamodb-table": 119,
     "terraform-aws-modules/terraform-aws-atlantis": 556,
     "terraform-aws-modules/terraform-aws-s3-bucket": 591
   },
   "source_updated_at": {
-    "github": "2026-12-22T01:18:28+00:00",
-    "leetcode": "2026-12-22T01:18:25+00:00",
-    "portfolio": "2026-12-22T01:18:29+00:00",
-    "npm": "2026-12-22T01:18:44+00:00"
+    "github": "2026-12-22T02:07:52+00:00",
+    "leetcode": "2026-12-22T02:07:48+00:00",
+    "portfolio": "2026-12-22T02:07:53+00:00",
+    "npm": "2026-12-22T02:08:12+00:00"
   },
   "npm": {
     "@sagargupta1610/orrery": 447,

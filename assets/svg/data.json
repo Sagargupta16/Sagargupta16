@@ -130,10 +130,10 @@
     ]
   },
   "github": {
-    "contributions": 7732,
-    "commits": 5005,
-    "prs": 2134,
-    "stars": 1177,
+    "contributions": 7767,
+    "commits": 5033,
+    "prs": 2139,
+    "stars": 1180,
     "repo_stars": {
       "PortFolio": 3,
       "ds-implementations": 5,
@@ -170,7 +170,7 @@
       "ledger-sync": 10,
       "stocksage-ai": 6,
       "InstagramLikesLeaderboard": 12,
-      "awesome-mcp-servers": 765,
+      "awesome-mcp-servers": 768,
       "deploy-guide": 3,
       "mcp-toolkit": 4,
       "agent-recipes": 5,
@@ -646,7 +646,7 @@
         2,
         7,
         12,
-        33,
+        34,
         6,
         25
       ],
@@ -680,18 +680,18 @@
       [
         0,
         23,
-        112
+        146
       ]
     ],
     "languages": [
       [
         "TypeScript",
-        48.9,
+        48.8,
         "#3178c6"
       ],
       [
         "Python",
-        32.6,
+        32.7,
         "#3572A5"
       ],
       [
@@ -2197,29 +2197,29 @@
   "oss_stars": {
     "NirmalScaria/le-git-graph": 5850,
     "PrefectHQ/prefect": 24366,
-    "anthropics/skills": 210753,
-    "apache/airflow": 48038,
+    "anthropics/skills": 210780,
+    "apache/airflow": 48042,
     "aws-ia/terraform-aws-bedrock": 89,
     "aws-ia/terraform-aws-vpc": 114,
     "awslabs/agent-plugins": 970,
-    "awslabs/mcp": 10057,
-    "axios/axios": 109539,
+    "awslabs/mcp": 10058,
+    "axios/axios": 109541,
     "cloudposse/terraform-aws-tfstate-backend": 445,
     "expressjs/multer": 12092,
     "feast-dev/feast": 7408,
     "forem/selfhost": 1480,
     "hashicorp/terraform-provider-aws": 11182,
-    "lucide-icons/lucide": 26678,
-    "modelcontextprotocol/servers": 93082,
+    "lucide-icons/lucide": 26679,
+    "modelcontextprotocol/servers": 93084,
     "terraform-aws-modules/terraform-aws-dynamodb-table": 119,
     "terraform-aws-modules/terraform-aws-atlantis": 556,
     "terraform-aws-modules/terraform-aws-s3-bucket": 591
   },
   "source_updated_at": {
-    "github": "2026-12-22T12:51:48+00:00",
-    "leetcode": "2026-12-22T12:51:44+00:00",
-    "portfolio": "2026-12-22T12:51:48+00:00",
-    "npm": "2026-12-22T12:52:06+00:00"
+    "github": "2026-12-22T14:26:59+00:00",
+    "leetcode": "2026-12-22T14:26:54+00:00",
+    "portfolio": "2026-12-22T14:26:59+00:00",
+    "npm": "2026-12-22T14:27:17+00:00"
   },
   "npm": {
     "@sagargupta1610/orrery": 446,

@@ -2,6 +2,13 @@
 
 All notable changes to this profile README repository.
 
+## [4.23.1] - 2026-12-22
+
+Changed:
+
+- The hero and the current role on the career rail say Bengaluru; the 2024 internship stays Hyderabad
+- The customer label table accepts Sep 2024 as well as Oct 2024, so the label holds when the portfolio's engagement dates follow the current resume
+
 ## [4.23.0] - 2026-11-14
 
 The new look from the 4.22.0 pilot reaches every section of the page, and the hero's scene stands for the work as a whole instead of one tool.

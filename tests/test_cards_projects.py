@@ -14,6 +14,7 @@ import sys
 import unittest
 import xml.etree.ElementTree as ET  # nosec B405 - parses SVG this repo just rendered
 from pathlib import Path
+from urllib.parse import urlparse
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
@@ -440,7 +441,8 @@ class OfflineCards(unittest.TestCase):
 
     def test_non_live_cards_say_where_the_link_goes(self) -> None:
         for entry in self.ctx["projects"]:
-            wanted = not entry["live"] and "//github.com/" in (entry["url"] or "")
+            on_github = urlparse(entry["url"] or "").hostname == "github.com"
+            wanted = not entry["live"] and on_github
             for suffix in ("", "-mobile"):
                 shown = labels(self.files[f"project-{entry['slug']}{suffix}.svg"])
                 self.assertEqual("SOURCE" in shown, wanted, entry["slug"])

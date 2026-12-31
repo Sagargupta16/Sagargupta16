@@ -125,10 +125,9 @@ TOOL_KINDS = {
     "claude-cost-optimizer": "CLAUDE CODE PLUGIN",
     "bedrock-multi-model-mcp": "MCP SERVER",
     "mcp-toolkit": "MCP SERVER",
-    "claude-code-recipes": "GUIDE",
     "awesome-mcp-servers": "CURATED LIST",
     "deploy-guide": "GUIDE",
-    "agent-recipes": "GUIDE",
+    "agent-recipes": "AGENT SKILLS",
     "ai-git-hooks": "CLI",
     "credly-badge-readme-action": "GITHUB ACTION",
 }
@@ -169,10 +168,9 @@ CARD_SUMMARIES = {
     "claude-cost-optimizer": "Sourced levers for Claude Code cost: prompt caching, model routing and Batch, with a skill, CLI and guides.",
     "bedrock-multi-model-mcp": "MCP server for Amazon Bedrock: text, image, video and embeddings across Llama, Nova, Claude and more.",
     "mcp-toolkit": "Drop-in auth, caching, rate limiting, logging and CORS for MCP servers built on the TypeScript SDK.",
-    "claude-code-recipes": "Copy-paste Claude Code recipes: commands, subagents, hooks, skills and CLAUDE.md templates.",
     "awesome-mcp-servers": "Curated list of Model Context Protocol servers, frameworks, clients and tutorials.",
     "deploy-guide": "Step-by-step deployment guides for web apps, APIs and databases across common hosting platforms.",
-    "agent-recipes": "Copy-paste AI agent workflows for code review, testing, migrations, security scans and deploys.",
+    "agent-recipes": "Copy-paste recipes for any coding agent: tasks as skills, subagents, hooks and MCP configs.",
     "ai-git-hooks": "AI git hooks that review code, write commit messages and scan for security issues before you push.",
     "credly-badge-readme-action": "GitHub Action that syncs your Credly certifications and badges into your profile README.",
 }

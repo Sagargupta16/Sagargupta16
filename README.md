@@ -36,7 +36,7 @@
 </p>
 
 <p align="center">
-<a href="https://sagargupta.online/portfolio-react/"><picture><img src="assets/svg/cta-portfolio.svg" width="250" alt="View all 52 projects" /></picture></a>
+<a href="https://sagargupta.online/portfolio-react/"><picture><img src="assets/svg/cta-portfolio.svg" width="250" alt="View all 51 projects" /></picture></a>
 </p>
 
 <picture><source media="(prefers-color-scheme: light) and (min-width: 1012px)" srcset="assets/svg/header-opensource-light.svg" /><source media="(prefers-color-scheme: dark) and (min-width: 1012px)" srcset="assets/svg/header-opensource-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/svg/header-opensource-light-mobile.svg" /><source media="(prefers-color-scheme: dark)" srcset="assets/svg/header-opensource-dark-mobile.svg" /><img src="assets/svg/header-opensource-dark-mobile.svg" width="100%" alt="Open Source" /></picture>
@@ -63,7 +63,7 @@
 
 <picture><source media="(min-width: 1012px)" srcset="assets/svg/stack.svg" /><img src="assets/svg/stack-mobile.svg" width="100%" alt="Tech stack, 31 tools in 4 lanes. Cloud and IaC: Amazon Web Services, Terraform, Ansible, Cloudflare, Vercel. CI/CD and platform: GitHub Actions, Docker, Linux, Bash, Go. AI and agents: Claude Code, Model Context Protocol, Amazon Bedrock, Amazon SageMaker, Kiro, Amazon Q, Codex, PyTorch, TensorFlow. Apps and data: TypeScript, Python, React, Next.js, FastAPI, Node.js, PostgreSQL, Tailwind CSS, MongoDB, Redis, JavaScript, C++." /></picture>
 
-<picture><source media="(prefers-color-scheme: light) and (min-width: 1012px)" srcset="assets/svg/header-community-light.svg" /><source media="(prefers-color-scheme: dark) and (min-width: 1012px)" srcset="assets/svg/header-community-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/svg/header-community-light-mobile.svg" /><source media="(prefers-color-scheme: dark)" srcset="assets/svg/header-community-dark-mobile.svg" /><img src="assets/svg/header-community-dark-mobile.svg" width="100%" alt="Community and Developer Tools: 26 tools" /></picture>
+<picture><source media="(prefers-color-scheme: light) and (min-width: 1012px)" srcset="assets/svg/header-community-light.svg" /><source media="(prefers-color-scheme: dark) and (min-width: 1012px)" srcset="assets/svg/header-community-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/svg/header-community-light-mobile.svg" /><source media="(prefers-color-scheme: dark)" srcset="assets/svg/header-community-dark-mobile.svg" /><img src="assets/svg/header-community-dark-mobile.svg" width="100%" alt="Community and Developer Tools: 25 tools" /></picture>
 
 <p align="center">
 <a href="https://github.com/Sagargupta16/awesome-mcp-servers"><picture><source media="(min-width: 1012px)" srcset="assets/svg/tool-awesome-mcp-servers.svg" /><img src="assets/svg/tool-awesome-mcp-servers-mobile.svg" width="270" alt="Awesome MCP Servers: Curated list of Model Context Protocol servers, frameworks, clients and tutorials. Built with MCP, AI Agents, Curated List. 1,213 stars." /></picture></a>
@@ -77,7 +77,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/Sagargupta16/Sagargupta16/blob/main/COMMUNITY.md"><picture><img src="assets/svg/cta-community.svg" width="250" alt="See all 26 community tools" /></picture></a>
+<a href="https://github.com/Sagargupta16/Sagargupta16/blob/main/COMMUNITY.md"><picture><img src="assets/svg/cta-community.svg" width="250" alt="See all 25 community tools" /></picture></a>
 </p>
 
 <picture><source media="(prefers-color-scheme: light) and (min-width: 1012px)" srcset="assets/svg/header-stats-light.svg" /><source media="(prefers-color-scheme: dark) and (min-width: 1012px)" srcset="assets/svg/header-stats-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/svg/header-stats-light-mobile.svg" /><source media="(prefers-color-scheme: dark)" srcset="assets/svg/header-stats-dark-mobile.svg" /><img src="assets/svg/header-stats-dark-mobile.svg" width="100%" alt="Coding Stats" /></picture>

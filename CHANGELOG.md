@@ -2,6 +2,12 @@
 
 All notable changes to this profile README repository.
 
+## [4.23.2] - 2026-12-31
+
+Changed:
+
+- One Agent Recipes card on the community page instead of two: claude-code-recipes and agent-recipes are one repo now, with recipes for any coding agent
+
 ## [4.23.1] - 2026-12-22
 
 Changed:

@@ -173,11 +173,10 @@
       "awesome-mcp-servers": 1213,
       "deploy-guide": 4,
       "mcp-toolkit": 5,
-      "agent-recipes": 6,
+      "agent-recipes": 11,
       "ai-git-hooks": 4,
       "credly-badge-readme-action": 11,
       "claude-cost-optimizer": 55,
-      "claude-code-recipes": 11,
       "claude-skills": 7,
       "latex-resume": 4,
       "instagram-autopilot": 7,
@@ -1566,15 +1565,17 @@
         "card_summary": null
       },
       {
-        "title": "Claude Code Recipes",
-        "description": "49 copy-paste recipes for Claude Code covering 15 commands, 9 subagents, 7 hooks, skills, workflows, CLAUDE.md templates, and MCP configs. Copy a recipe into your .claude/ folder to use it.",
+        "title": "Agent Recipes",
+        "description": "66 copy-paste recipes for AI coding agents. 32 are developer tasks that install as skills in Claude Code, Codex, Cursor or GitHub Copilot and load when a request fits. The rest set the agent up with subagents, hooks, MCP configs, workflows and AGENTS.md templates.",
         "tools_tech": [
-          "Claude Code",
           "AI Agents",
-          "MCP",
-          "Automation"
+          "Agent Skills",
+          "Claude Code",
+          "Codex",
+          "Cursor",
+          "MCP"
         ],
-        "github": "https://github.com/Sagargupta16/claude-code-recipes",
+        "github": "https://github.com/Sagargupta16/agent-recipes",
         "card_summary": null
       },
       {
@@ -1600,18 +1601,6 @@
           "Cloudflare"
         ],
         "github": "https://github.com/Sagargupta16/deploy-guide",
-        "card_summary": null
-      },
-      {
-        "title": "Agent Recipes",
-        "description": "Copy-paste AI agent workflows for common developer tasks: code review, testing, migrations, documentation, security scanning, and deployment automation. Works with Claude Code, Cursor, Aider, or any AI coding assistant.",
-        "tools_tech": [
-          "AI Agents",
-          "Claude Code",
-          "Cursor",
-          "Aider"
-        ],
-        "github": "https://github.com/Sagargupta16/agent-recipes",
         "card_summary": null
       },
       {
@@ -2272,7 +2261,7 @@
         "type": "Hackathon"
       }
     ],
-    "project_count": 52
+    "project_count": 51
   },
   "oss_stars": {
     "NirmalScaria/le-git-graph": 5848,

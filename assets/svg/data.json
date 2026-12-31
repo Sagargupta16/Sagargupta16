@@ -130,10 +130,10 @@
     ]
   },
   "github": {
-    "contributions": 7896,
-    "commits": 5035,
-    "prs": 2234,
-    "stars": 1682,
+    "contributions": 7920,
+    "commits": 5047,
+    "prs": 2243,
+    "stars": 1750,
     "repo_stars": {
       "PortFolio": 4,
       "ds-implementations": 6,
@@ -170,7 +170,7 @@
       "ledger-sync": 11,
       "stocksage-ai": 8,
       "InstagramLikesLeaderboard": 13,
-      "awesome-mcp-servers": 1153,
+      "awesome-mcp-servers": 1213,
       "deploy-guide": 4,
       "mcp-toolkit": 5,
       "agent-recipes": 6,
@@ -200,15 +200,16 @@
       "svg-forge": 5,
       "orrery": 12,
       "zoetrope": 2,
-      "awesome-skills": 102,
+      "awesome-skills": 110,
       "foreman": 2,
       "confab": 2,
-      "farrier": 1
+      "farrier": 1,
+      "tidemark": 0
     },
     "followers": 132,
-    "streak": 5,
+    "streak": 6,
     "longest": 77,
-    "active_days": 286,
+    "active_days": 287,
     "calendar": [
       [
         7,
@@ -682,23 +683,24 @@
         1,
         16,
         196,
-        11
+        17,
+        18
       ]
     ],
     "languages": [
       [
         "TypeScript",
-        48.7,
+        49.5,
         "#3178c6"
       ],
       [
         "Python",
-        32.9,
+        32.2,
         "#3572A5"
       ],
       [
         "JavaScript",
-        10.8,
+        10.7,
         "#f1e05a"
       ],
       [
@@ -1240,7 +1242,7 @@
       },
       {
         "title": "LeetCode Rating Predictor",
-        "description": "Full-stack LeetCode contest rating predictor using a Dense neural network trained on 242K+ contest records, served by a FastAPI backend that reads LeetCode GraphQL, with a React glassmorphism frontend.",
+        "description": "Predicts how a LeetCode contest will change your rating. A Dense neural network trained on 242K+ contest records powers a React web app, served by a FastAPI backend that reads LeetCode GraphQL, and a browser extension that runs the model on its own.",
         "date": "December 2023",
         "tools_tech": [
           "Python",
@@ -1375,6 +1377,18 @@
         "card_summary": null
       },
       {
+        "title": "tidemark",
+        "description": "A Claude Code plugin that shows how far along each request is and about how much time is left, in a small box above the prompt. The time left is a range, and a finished row shows how long it took beside the first guess.",
+        "tools_tech": [
+          "Claude Code",
+          "TypeScript",
+          "SVG",
+          "GitHub Actions"
+        ],
+        "github": "https://github.com/Sagargupta16/tidemark",
+        "card_summary": null
+      },
+      {
         "title": "zoetrope",
         "description": "A Claude Code plugin that plans, scripts, animates, scores and renders short videos from code, with a storyboard and proof you approve and coded QA checks on the finished file.",
         "tools_tech": [
@@ -1414,7 +1428,7 @@
       },
       {
         "title": "Shared Workflows",
-        "description": "Seven reusable GitHub Actions workflows that 10 of my active repos call with a one-line uses: reference instead of copying CI. Node and Python CI, GitHub Pages deploys, Docker builds with a Trivy scan, dependency and filesystem security scans, Terraform checks with Checkov, and tag-triggered releases.",
+        "description": "Seven reusable GitHub Actions workflows that 9 of my repos call with a one-line uses: reference instead of copying CI. Node and Python CI, GitHub Pages deploys, Docker builds with a Trivy scan, dependency and filesystem security scans, Terraform checks with Checkov, and tag-triggered releases.",
         "tools_tech": [
           "GitHub Actions",
           "Trivy",
@@ -1500,7 +1514,7 @@
       },
       {
         "title": "Claude Skills",
-        "description": "A Claude Code plugin marketplace with 16 plugins for development workflow, Docker, dependency audits, refactoring, git, open source contributions, Python clean code and animation, plus five listed from their own repos (svg-forge, orrery, foreman, zoetrope and farrier). Installable via /plugin marketplace.",
+        "description": "A Claude Code plugin marketplace with 16 plugins for development workflow, Docker, dependency audits, refactoring, git, open source contributions, Python clean code and animation, plus six listed from their own repos (svg-forge, orrery, foreman, zoetrope, farrier and tidemark). Installable via /plugin marketplace.",
         "tools_tech": [
           "Claude Code",
           "Plugin Marketplace",
@@ -1565,7 +1579,7 @@
       },
       {
         "title": "Awesome MCP Servers",
-        "description": "A curated awesome list of Model Context Protocol servers, frameworks, clients, tutorials, and community resources, covering data, developer tools, cloud, productivity, search, AI/ML, finance, and observability.",
+        "description": "A curated list of Model Context Protocol servers, frameworks, clients, tutorials, and community resources, covering data, developer tools, cloud, productivity, search, AI/ML, finance, and observability.",
         "tools_tech": [
           "MCP",
           "AI Agents",
@@ -1615,7 +1629,7 @@
       },
       {
         "title": "Credly Badge README Action",
-        "description": "A GitHub Action that auto-syncs your Credly certifications and badges to your GitHub profile README. It groups badges into Industry Certifications, Professional/Partner and Knowledge/Learning, and only edits the text between its HTML markers. An SVG card mode draws every badge into one animated card in two or three groups.",
+        "description": "A GitHub Action that keeps your Credly certifications and badges in sync on your GitHub profile README. It groups badges into Industry Certifications, Professional/Partner and Knowledge/Learning, and only edits the text between its HTML markers. An SVG card mode draws every badge into one animated card in two or three groups.",
         "tools_tech": [
           "Python 3.15",
           "GitHub Actions",
@@ -2258,39 +2272,39 @@
         "type": "Hackathon"
       }
     ],
-    "project_count": 55
+    "project_count": 52
   },
   "oss_stars": {
     "NirmalScaria/le-git-graph": 5848,
-    "PrefectHQ/prefect": 24405,
-    "anthropics/skills": 213690,
-    "apache/airflow": 48122,
+    "PrefectHQ/prefect": 24415,
+    "anthropics/skills": 213963,
+    "apache/airflow": 48134,
     "aws-ia/terraform-aws-bedrock": 89,
     "aws-ia/terraform-aws-vpc": 114,
     "awslabs/agent-plugins": 975,
-    "awslabs/mcp": 10085,
-    "axios/axios": 109627,
+    "awslabs/mcp": 10087,
+    "axios/axios": 109633,
     "cloudposse/terraform-aws-tfstate-backend": 446,
     "expressjs/multer": 12097,
-    "feast-dev/feast": 7419,
+    "feast-dev/feast": 7422,
     "forem/selfhost": 1479,
-    "hashicorp/terraform-provider-aws": 11189,
-    "lucide-icons/lucide": 26874,
-    "modelcontextprotocol/servers": 93309,
+    "hashicorp/terraform-provider-aws": 11190,
+    "lucide-icons/lucide": 26904,
+    "modelcontextprotocol/servers": 93336,
     "terraform-aws-modules/terraform-aws-dynamodb-table": 119,
     "terraform-aws-modules/terraform-aws-atlantis": 556,
     "terraform-aws-modules/terraform-aws-s3-bucket": 591
   },
   "source_updated_at": {
-    "github": "2026-12-30T14:35:57+00:00",
-    "leetcode": "2026-12-30T14:35:54+00:00",
-    "portfolio": "2026-12-30T14:35:58+00:00",
-    "npm": "2026-12-30T14:36:16+00:00"
+    "github": "2026-12-31T14:47:04+00:00",
+    "leetcode": "2026-12-31T14:47:00+00:00",
+    "portfolio": "2026-12-31T14:47:05+00:00",
+    "npm": "2026-12-31T14:47:23+00:00"
   },
   "npm": {
-    "@sagargupta1610/orrery": 645,
-    "@sagargupta1610/skillcheck": 2356,
-    "bedrock-multi-model-mcp": 1862,
-    "itr-agent": 506
+    "@sagargupta1610/orrery": 634,
+    "@sagargupta1610/skillcheck": 2339,
+    "bedrock-multi-model-mcp": 1887,
+    "itr-agent": 746
   }
 }

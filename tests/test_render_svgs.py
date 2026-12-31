@@ -981,7 +981,7 @@ class ContextTests(unittest.TestCase):
             summary = renderer.CARD_SUMMARIES[slug]
             self.assertLessEqual(len(summary), 110, slug)
             self.assertFalse(any(ch.isdigit() for ch in summary), slug)
-        for slug in ("claude-skills", "claude-code-recipes", "ledger-sync"):
+        for slug in ("claude-skills", "agent-recipes", "ledger-sync"):
             self.assertFalse(
                 any(ch.isdigit() for ch in renderer.CARD_SUMMARIES[slug]), slug
             )

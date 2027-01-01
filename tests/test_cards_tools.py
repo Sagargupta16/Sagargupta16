@@ -208,7 +208,7 @@ class SnapshotTests(unittest.TestCase):
             self.assertTrue(renderer.CARD_FILE.fullmatch(name), name)
 
     def test_every_file_is_a_270px_card(self):
-        # the README gives both sources width="270", so the phone twin is 270 wide too
+        # the README shows the phone twin at 270 on a tablet, two to a row
         for _, _, root, _ in self.each():
             width, height = size(root)
             self.assertEqual(width, tools.WIDTH)
@@ -502,7 +502,7 @@ class RuleTests(unittest.TestCase):
                 self.assertEqual(len(stars), 1)
                 (chip,) = traction_row(starred, layout)
                 self.assertEqual(chip["text"], "10")
-                self.assertEqual(chip["fill"], kit.SKY)
+                self.assertEqual(chip["fill"], kit.INK)
                 self.assertTrue(starred.attrib["aria-label"].endswith(" 10 stars."))
 
     def test_star_count_is_exact(self):

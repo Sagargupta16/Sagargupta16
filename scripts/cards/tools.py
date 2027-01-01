@@ -53,7 +53,7 @@ LIGHT_45 = "rgba(96,165,250,0.45)"
 # The strip and the panels in it (kit.WELL) are tints, not solids: over the
 # card's BG the strip lands on kit.CARD and a panel back on BG, and each one's
 # edge is its hairline, so a contrast check reads them as surfaces and not as graphics.
-STRIP = "rgba(24,39,51,0.3)"
+STRIP = kit.COVER
 
 
 class Layout(NamedTuple):
@@ -204,7 +204,7 @@ def traction_width(tool: dict, layout: Layout) -> float:
 def traction(tool: dict, right: float, y: float, layout: Layout) -> str:
     """The star chip, then the npm chip, ending at `right`; a chip that is not drawn takes no room."""
     x, height, out = right - traction_width(tool, layout), layout.badge_height, []
-    fill, stroke = f"{kit.SKY}14", f"{kit.SKY}55"
+    fill, stroke = kit.HAIR_FILL, kit.HAIR_STRONG
     baseline = y + height / 2 + layout.micro * 0.36
     if shows_stars(tool):
         width, scale = _star_width(tool["stars"], layout), STAR_DRAWN / STAR_WIDTH
@@ -217,7 +217,7 @@ def traction(tool: dict, right: float, y: float, layout: Layout) -> str:
                 baseline,
                 f"{tool['stars']:,}",
                 layout.micro,
-                kit.SKY,
+                kit.INK,
                 "m",
             )
         )
@@ -225,7 +225,7 @@ def traction(tool: dict, right: float, y: float, layout: Layout) -> str:
     if content := npm_label(tool):
         out.append(
             kit.chip(
-                x, y, content, kit.SKY, layout.micro, height, BADGE_PAD, fill, stroke
+                x, y, content, kit.INK, layout.micro, height, BADGE_PAD, fill, stroke
             )[0]
         )
     return "".join(out)

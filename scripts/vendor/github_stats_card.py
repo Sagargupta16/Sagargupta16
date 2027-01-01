@@ -481,7 +481,7 @@ def wide_card(
     """
     cal = stats["calendar"]
     legend_rows = (len(languages) + 2) // 3  # three languages per legend row
-    w, h = 840, 300 + 20 * max(2, legend_rows)
+    w, h = 840, 280 + 20 * max(2, legend_rows)
     tiles = [
         # the calendar beside it is the year; "contributions, last year" no longer fits at 10.5 px
         (f"{stats['contributions']:,}", "contributions"),
@@ -491,17 +491,17 @@ def wide_card(
         (f"{stats['followers']:,}", "followers"),
     ]
     parts = card_head(w, h, label, len(cal), ink, title)
-    tw = (w - 32 - 4 * 10) / 5
+    tw = (w - 48 - 4 * 10) / 5
     for i, (value, name) in enumerate(tiles):
         parts.append(
-            tile(i, 16 + i * (tw + 10), 44, tw, 64, value, name, ink, (22, 32, 10.5, 52))
+            tile(i, 24 + i * (tw + 10), 44, tw, 64, value, name, ink, (22, 32, 10.5, 52))
         )
 
     cell, gap, gx, gy = 9, 2.6, 24, 128
     parts += calendar_cells(cal, calendar_shades(ink.accent, ink), gx, gy, cell, gap)
     sx = gx + len(cal) * (cell + gap) + 18
     parts += [
-        f'<rect x="{sx:.1f}" y="{gy}" width="{w - 16 - sx:.1f}" height="{7 * (cell + gap) - gap:.0f}" rx="10" fill="{ink.card}" stroke="{ink.tile_border}"/>',
+        f'<rect x="{sx:.1f}" y="{gy}" width="{w - 24 - sx:.1f}" height="{7 * (cell + gap) - gap:.0f}" rx="10" fill="{ink.card}" stroke="{ink.tile_border}"/>',
         f'<text class="m" x="{sx + 14:.1f}" y="{gy + 15}" fill="{ink.streak}" font-size="10.5">CURRENT STREAK</text>',
         f'<text class="v" x="{sx + 14:.1f}" y="{gy + 42}" fill="{ink.text}" font-size="22">{stats["streak"]}<tspan class="m" font-size="10.5" fill="{ink.muted}"> DAYS</tspan></text>',
         # one line at 10.5 px is wider than the panel, so longest and active stack

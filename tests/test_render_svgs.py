@@ -1245,6 +1245,18 @@ class ReadmeTests(unittest.TestCase):
         self.assertEqual(alone.findall("source"), [])
         self.assertEqual(alone.find("img").get("src"), "assets/svg/button.svg")
 
+    def test_a_row_sizes_each_card_for_the_width_it_is_shown_at(self):
+        with scratch_repo() as out:
+            (out / "card-mobile.svg").touch()
+            cell = renderer._img("card.svg", "A")
+            row = ET.fromstring(renderer._row([cell], "100%", "32.8%", "270"))  # nosec B314
+        desktop, tablet = row.findall("picture/source")
+        self.assertEqual(desktop.get("width"), "32.8%")
+        self.assertEqual(desktop.get("srcset"), "assets/svg/card.svg")
+        self.assertEqual(tablet.get("width"), "270")
+        self.assertEqual(tablet.get("srcset"), "assets/svg/card-mobile.svg")
+        self.assertEqual(row.find("picture/img").get("width"), "100%")
+
     def test_header_picture_prefers_the_wide_pair_and_falls_back_to_the_phone_file(
         self,
     ):
@@ -1396,7 +1408,7 @@ class ReadmeTests(unittest.TestCase):
         projects = next(b for b in blocks if "project-ledger-sync.svg" in b)
         self.assertEqual(projects.count('width="412"'), 2)
         tools = next(b for b in blocks if "tool-awesome-mcp-servers.svg" in b)
-        self.assertEqual(tools.count('width="270"'), 9)
+        self.assertEqual(tools.count('width="100%"'), 9)
         # cards only: no Markdown headings, lists or paragraphs outside the images
         for block in blocks[1:]:
             self.assertTrue(block.lstrip().startswith("<"), block[:60])

@@ -43,6 +43,7 @@ from pathlib import Path
 from types import ModuleType
 
 import cards
+import kit
 from mobile_cards import (
     CUSTOMER_LABELS,
     GENERIC_CUSTOMER,
@@ -1216,6 +1217,16 @@ def _customers(engagements: list[dict]) -> list[dict]:
     ]
 
 
+def _in_blue(github: dict) -> dict:
+    """The GitHub stats with each language in a step of the blue ramp, not GitHub's colour for it."""
+    shades = [*kit.RAMP, *[kit.RAMP[-1]] * len(github.get("languages") or [])]
+    languages = [
+        [name, percent, shade]
+        for (name, percent, *_), shade in zip(github.get("languages") or [], shades)
+    ]
+    return {**github, "languages": languages} if languages else github
+
+
 def build_context(data: dict) -> dict:
     """Return the facts every card module draws from; see docs/readme-rendering.md, section "The context"."""
     pf = data.get("portfolio") or {}
@@ -1275,7 +1286,7 @@ def build_context(data: dict) -> dict:
         "oss": oss,
         "certs": certs,
         "leetcode": leetcode,
-        "github": github,
+        "github": _in_blue(github),
         "contests": pf.get("contests") or [],
         "coding_stats": pf.get("coding_stats") or {},
         "headers": [
@@ -1326,6 +1337,12 @@ def build_context(data: dict) -> dict:
 # From 768px to 1011px the profile sidebar leaves the README column 383-626px, where an
 # 840px card shrinks to 0.46-0.75x; the phone card reads there. GitHub's own sidebar switch is 1012px.
 DESKTOP_MEDIA = "(min-width: 1012px)"
+# A desktop grid is sized as a share of the column, on its <source>, so its outer edges
+# meet the full-width cards' at every window size; the rest is the spaces between cards.
+TWO_UP, THREE_UP = "49.5%", "32.8%"
+TABLET_MEDIA = "(min-width: 544px)"  # from here two 270px tool cards fit side by side
+ROW_GAP, ROW_GAP_PHONE = 4, 10  # under a grid card; across, GitHub's space is 4.4px
+GRID_CARD = re.compile(r"(project|sample|tool)-")
 
 # name -> the aria-label each card was rendered with; the README reuses it as alt
 # text so screen readers and search see the card's content, not just a title.
@@ -1426,10 +1443,26 @@ def _header(key: str) -> str:
     )
 
 
-def _row(cells: list[str], width: str) -> str:
-    """Return linked images side by side; no table, so GitHub draws no grid lines."""
-    inner = "\n".join(c.replace('width="100%"', f'width="{width}"') for c in cells)
-    return f'<p align="center">\n{inner}\n</p>'
+def _row(cells: list[str], width: str, desktop: str = "", tablet: str = "") -> str:
+    """Return linked images side by side; no table, so GitHub draws no grid lines.
+
+    `width` is the image's own, on phones and in clients without <picture>;
+    `desktop` and `tablet` go on the <source> that shows the card there.
+    """
+    out = []
+    for cell in cells:
+        cell = cell.replace('width="100%"', f'width="{width}"')
+        if desktop:
+            source = f'<source media="{DESKTOP_MEDIA}"'
+            cell = cell.replace(source, f'{source} width="{desktop}"')
+        if tablet:
+            cell = re.sub(
+                r'<img src="([^"]*-mobile\.svg)"',
+                rf'<source media="{TABLET_MEDIA}" width="{tablet}" srcset="\1" />\g<0>',
+                cell,
+            )
+        out.append(cell)
+    return '<p align="center">\n' + "\n".join(out) + "\n</p>"
 
 
 GENERATED_NOTE = (
@@ -1507,8 +1540,8 @@ def render_readme(data: dict, ctx: dict) -> str:
         _header("projects"),
         # the lead sample is a full-width card on a row of its own
         *(_sample_cell(s) for s in lead),
-        _row([_sample_cell(s) for s in others], "412") if others else "",
-        _row([_project_cell(p) for p in ctx["projects"]], "412"),
+        _row([_sample_cell(s) for s in others], "412", TWO_UP) if others else "",
+        _row([_project_cell(p) for p in ctx["projects"]], "412", TWO_UP),
         # no count, no button: a made-up number is worse than a missing link
         _button(PORTFOLIO_URL, "cta-portfolio.svg", f"View all {count} projects")
         if count
@@ -1533,7 +1566,9 @@ def render_readme(data: dict, ctx: dict) -> str:
         _header("stack"),
         _card("stack.svg", "Tech stack"),
         _header("community"),
-        _row([_tool_cell(t) for t in ctx["tools"] if t["top"]], "270"),
+        _row(
+            [_tool_cell(t) for t in ctx["tools"] if t["top"]], "100%", THREE_UP, "270"
+        ),
         _button(
             COMMUNITY_URL,
             "cta-community.svg",
@@ -1560,7 +1595,7 @@ def render_community_page(ctx: dict) -> str:
     blocks = [
         GENERATED_NOTE,
         _header("community"),
-        _row([_tool_cell(t) for t in ctx["tools"]], "270"),
+        _row([_tool_cell(t) for t in ctx["tools"]], "100%", THREE_UP, "270"),
         _button(PROFILE_URL, "cta-profile.svg", "Back to profile"),
     ]
     return "\n\n".join(blocks) + "\n"
@@ -1659,15 +1694,23 @@ def main() -> None:
             if file in owner:
                 raise ValueError(f"{file} is drawn by both {owner[file]} and {name}")
             owner[file] = name
+            if GRID_CARD.match(file) and not file.startswith(f"sample-{LEAD_SAMPLE}"):
+                phone = file.endswith("-mobile.svg")
+                svg = kit.gutter(svg, ROW_GAP_PHONE if phone else ROW_GAP)
             write(file, svg)
     if data.get("github"):
         write(
             "github.svg",
             github_stats_card.render_card(
-                data["github"], GITHUB_USER, "GITHUB | @SAGARGUPTA16", BLUE_LIGHT
+                ctx["github"], GITHUB_USER, "GITHUB | @SAGARGUPTA16", BLUE_LIGHT
             )
             + "\n",
         )
+    # the chart and the bars keep the 24px margin of every other card, and the
+    # bars are amber like the phone card's
+    leetcode_card.LC_COLORS = dict.fromkeys(leetcode_card.LC_COLORS, kit.AMBER)
+    leetcode_card.CHART_BOX = (24, 556, 70, 220)
+    leetcode_card.PANEL_X = 616
     write(
         "leetcode.svg",
         leetcode_card.render_card(data["leetcode"], LEETCODE_USER) + "\n",

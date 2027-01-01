@@ -1916,7 +1916,7 @@ def _card(project: dict, phone: bool, rows: int = 0, index: int = 0) -> str:
     scene = COVERS.get(project["slug"], _cover_generic)
     cover = (
         '<g clip-path="url(#card)"><g clip-path="url(#cover)">'
-        + _rect(0, 0, w, top, 0, kit.CARD)
+        + _rect(0, 0, w, top, 0, kit.COVER)
         + f'<rect width="{w}" height="{top}" fill="url(#dots)"/>'
         + scene(stage, project)
         + "</g>"

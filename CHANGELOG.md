@@ -2,6 +2,15 @@
 
 All notable changes to this profile README repository.
 
+## [4.25.0] - 2027-01-01
+
+Changed:
+
+- The desktop GitHub, LeetCode and Credly cards use the flat style of the card actions (github-stats-card-action v1.4.0, leetcode-card-action v1.3.0, credly-badge-readme-action v1.6.0), so they match the rest of the page: flat tiles, 24px margins, and no shine sweeping over the badges
+- The Credly card shows the five certifications and the six newest other badges, and counts the other ten. It drew all 21 before; the Credly profile behind the card still lists every one
+- `scripts/vendor/` holds both renderers unchanged again. The local margin and color patches are gone, because the flat style has them
+- The badge alt text runs newest first, in the order of the card
+
 ## [4.24.0] - 2026-12-31
 
 Changed:

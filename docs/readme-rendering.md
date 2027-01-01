@@ -74,7 +74,7 @@ one to `.scratch/preview/ctx.json`.
 | `connect` | list of `{key, label, icon, url, primary}` |
 | `icon` | callable: `icon(slug)` returns 24 x 24 Simple Icons path data or `None`, from the checked-in cache |
 | `updated` | `{source: ISO timestamp}` |
-| `badges` | the Credly badges as `{name, image}`, read from `certs.svg` |
+| `badges` | every Credly badge as `{name, image}`: the names from `assets/credly-badges.md`, the image from `certs.svg`, or `None` where the flat card does not draw that badge |
 
 ## The design kit
 
@@ -128,11 +128,12 @@ Text floor: 10.5px in every desktop and phone card, which holds about that size
 where each is shown (the README column is 831 to 846px from a 1280px window up,
 about 308px on a 390px phone); phone micro-labels sit at 11.5px, and so do
 the AWS sample diagrams' phone node labels (10.5px on desktop). The vendored
-GitHub and LeetCode cards and the Credly action's `certs.svg` hold the same
-10.5px floor upstream since github-stats-card-action v1.3.0, leetcode-card-action
-v1.2.0 and credly-badge-readme-action v1.4.0, except one 8.2px label the Credly
-action still draws for a long badge name; raise a size there and re-vendor
-rather than patch the copies here.
+GitHub and LeetCode cards and the Credly action's `certs.svg` are drawn in their
+flat style (github-stats-card-action v1.4.0, leetcode-card-action v1.3.0,
+credly-badge-readme-action v1.6.0), which holds the same 10.5px floor and 24px
+margin; change a size there and re-vendor rather than patch the copies here. The
+flat Credly card keeps its images under 64,000 characters, so it draws the
+certifications and one row of the newest other badges and counts the rest.
 
 Phone cards keep the desktop look and motion: mono micro-labels, flat bordered
 tiles, badge images and icons, blocks that fade and rise in order and pulsing

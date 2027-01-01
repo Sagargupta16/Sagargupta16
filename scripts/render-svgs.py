@@ -940,20 +940,23 @@ def credly_badges() -> list[tuple[str, str]]:
 
 
 def credly_images() -> list[dict]:
-    """Pair each badge the Credly card embeds with its name, so a pure card module can draw the grid."""
+    """Every badge with the image the Credly card embeds for it, or None: the flat card draws only some."""
     path = OUT / "certs.svg"
-    if not path.exists():
-        return [{"name": name, "image": None} for name, _ in credly_badges()]
-    text = path.read_text(encoding="utf-8")
-    images = re.findall(
-        r'<image href="(data:image/[a-z+]+;base64,[A-Za-z0-9+/=]+)"', text
-    )
-    label = re.search(r'aria-label="Credly badges: ([^"]*)"', text)
-    names = html.unescape(label.group(1)).split(", ") if label else []
-    if len(names) != len(images):
-        warn("certs.svg names and images do not pair up; phone badges go unnamed")
-        names = [""] * len(images)
-    return [{"name": name, "image": image} for name, image in zip(names, images)]
+    drawn = {}
+    if path.exists():
+        drawn = {
+            html.unescape(name): image
+            for name, image in re.findall(
+                r'<title>([^<]*)</title><image href="(data:image/[a-z+]+;base64,[A-Za-z0-9+/=]+)"',
+                path.read_text(encoding="utf-8"),
+            )
+        }
+    names = [html.unescape(name) for name, _ in credly_badges()]
+    if path.exists() and not drawn.keys() & set(names):
+        warn(
+            "certs.svg holds no image for a badge in the gallery; the phone lists names"
+        )
+    return [{"name": name, "image": drawn.get(name)} for name in names]
 
 
 def community_line(pf: dict) -> str:
@@ -1702,18 +1705,17 @@ def main() -> None:
         write(
             "github.svg",
             github_stats_card.render_card(
-                ctx["github"], GITHUB_USER, "GITHUB | @SAGARGUPTA16", BLUE_LIGHT
+                ctx["github"],
+                GITHUB_USER,
+                "GITHUB | @SAGARGUPTA16",
+                BLUE_LIGHT,
+                style="flat",
             )
             + "\n",
         )
-    # the chart and the bars keep the 24px margin of every other card, and the
-    # bars are amber like the phone card's
-    leetcode_card.LC_COLORS = dict.fromkeys(leetcode_card.LC_COLORS, kit.AMBER)
-    leetcode_card.CHART_BOX = (24, 556, 70, 220)
-    leetcode_card.PANEL_X = 616
     write(
         "leetcode.svg",
-        leetcode_card.render_card(data["leetcode"], LEETCODE_USER) + "\n",
+        leetcode_card.render_flat_card(data["leetcode"], LEETCODE_USER) + "\n",
     )
     write_readme(data, ctx)
 

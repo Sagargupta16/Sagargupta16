@@ -727,9 +727,9 @@ class Fixes(unittest.TestCase):
         self.assertIn("+1 MORE ON CREDLY", words)
         self.assertTrue(root.get("aria-label").startswith("3 Credly badges: "))
         # the live card: the eyebrow, the two headings and drawn plus +N all count the
-        # gallery, which is every imaged badge the renderer read from the Credly card
-        gallery = [b for b in CTX["badges"] if b.get("image")]
-        if gallery:
+        # gallery, also the badges the flat Credly card has no image for
+        gallery = CTX["badges"]
+        if any(b.get("image") for b in gallery):
             live = parse(FILES["certs-mobile.svg"])
             words = " ".join(contents(live))
             self.assertIn(f"{len(gallery)} CREDLY BADGES", words)

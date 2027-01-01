@@ -1534,7 +1534,7 @@ class WritingTests(unittest.TestCase):
             ),
             patch.object(
                 renderer.leetcode_card,
-                "render_card",
+                "render_flat_card",
                 return_value=SVG.format(label="LeetCode"),
             ),
             patch.object(

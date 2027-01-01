@@ -1399,34 +1399,36 @@ def certs_mobile(data: dict, ctx: dict) -> str:
     # a retired badge is not a current credential, so the grid leaves it out; the counts
     # still take every badge, so they agree with the Credly gallery on the desktop page
     badges = [b for b in gallery if not RETIRED.search(b.get("name") or "")]
-    images = [badge for badge in gallery if badge.get("image")]
-    names = [badge["name"] for badge in images if badge.get("name")]
     label = "Certifications and professional badges"
-    if names:
-        label = f"{len(images)} Credly badges: " + ", ".join(names)
-    if not images:
+    if not any(badge.get("image") for badge in gallery):
         blocks, y = _certification_list(data, ctx, badges, 30)
         return _phone_card(
             y + PHONE_PAD,
             label,
             [_eyebrow("Certifications"), *blocks],
         )
+    names = [badge["name"] for badge in gallery if badge.get("name")]
+    if names:
+        label = f"{len(gallery)} Credly badges: " + ", ".join(names)
     active = {_normal_name(c["name"]) for c in ctx["certs"]["active"]}
-    certified = [b for b in images if _normal_name(b.get("name") or "") in active]
-    learning = [b for b in images if b not in certified]
+    certified = [b for b in gallery if _normal_name(b.get("name") or "") in active]
+    learning = [b for b in gallery if b not in certified]
+    # the Credly card embeds only some of the images, and a badge without one cannot be drawn
     rest = sorted(
-        (b for b in learning if not RETIRED.search(b.get("name") or "")),
+        (b for b in learning if b in badges and b.get("image")),
         key=_relevance,
     )
     # the certifications take the image budget first, in whole rows; with certifications on
     # the card the learning and partner badges get one row, the most relevant first
-    shown = _within_budget(certified, IMAGE_BUDGET, CERT_ROW)
+    shown = _within_budget(
+        [b for b in certified if b.get("image")], IMAGE_BUDGET, CERT_ROW
+    )
     picked = _within_budget(
         rest[:BADGE_ROW] if certified else rest,
         IMAGE_BUDGET - _image_bytes(shown),
         BADGE_ROW,
     )
-    blocks = [_eyebrow(f"{len(images)} Credly badges")]
+    blocks = [_eyebrow(f"{len(gallery)} Credly badges")]
     starts = _starts(8, 0.15)
     rows = math.ceil(len(shown) / CERT_ROW)
     y = 30

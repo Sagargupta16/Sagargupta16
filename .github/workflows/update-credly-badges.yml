@@ -39,14 +39,19 @@ jobs:
 
       - name: Update Credly badges
         id: credly
-        uses: Sagargupta16/credly-badge-readme-action@db25a633f92eccb1767692c8c3abdf035f7259b9 # v1.5.0
+        uses: Sagargupta16/credly-badge-readme-action@b75a417d1f1312fbdff57b587da0d2514eb01356 # v1.6.0
         with:
           credly-username: ${{ steps.config.outputs.credly_user }}
           # The action owns the badge data and original certification card.
           readme-path: assets/credly-badges.md
-          # also draw every badge as the certifications card the README shows
+          # also draw the certifications card the README shows
           output: both
           svg-path: assets/svg/certs.svg
+          # the flat card draws the first rows of each group and counts the rest, so
+          # newest first keeps the Claude partner and ambassador badges on it
+          style: flat
+          sort: newest
+          svg-per-row: "5,6"
           # an expired certification is not counted or drawn as current;
           # the status card above the badges names it as previously earned
           hide-expired: "true"

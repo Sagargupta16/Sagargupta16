@@ -420,7 +420,8 @@ class SnapshotTests(unittest.TestCase):
 
     def test_the_motif_follows_the_kind(self):
         for entry in CTX["tools"]:
-            expected = tools.MOTIFS.get(entry["kind"], tools.FALLBACK)[0]
+            by_kind = tools.MOTIFS.get(entry["kind"], tools.FALLBACK)
+            expected = tools.SCENES.get(entry["slug"], by_kind)[0]
             for phone in (False, True):
                 self.assertEqual(
                     motif_name(parse(FILES[name_of(entry, phone)])), expected
@@ -776,6 +777,13 @@ class RuleTests(unittest.TestCase):
                         id(p) for p in group.iter() for c in p if c.tag in ANIMATIONS
                     }
                     self.assertLessEqual(len(animated), 12)
+
+    def test_a_scene_of_its_own_wins_over_the_kind(self):
+        for slug, (name, _) in tools.SCENES.items():
+            for phone in (False, True):
+                with self.subTest(slug=slug, phone=phone):
+                    root = card(tool(slug=slug, kind="CLI"), phone)
+                    self.assertEqual(motif_name(root), name)
 
     def test_two_tools_of_one_kind_never_share_a_cover(self):
         """The run, the tool call, the slash command and the check list each carry the

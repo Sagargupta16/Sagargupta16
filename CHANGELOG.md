@@ -2,6 +2,18 @@
 
 All notable changes to this profile README repository.
 
+## [4.24.0] - 2026-12-31
+
+Changed:
+
+- orrery has a cover of its own: a YAML spec is read line by line and lands as a cloud diagram with a request running through it. It had the generic tech-list cover since it moved to the featured projects
+- Zero-Downtime Deploys shows its blue-green scene again. The scene and the summary were keyed by the project's old name, so the renamed card had fallen back to the generic cover and a description cut with "..."
+- Awesome Agent Skills, the second most-starred repo, joins the community tools, and the grid is three full rows of three again (it was eight cards since orrery left it)
+- svg-forge, Claude Cost Optimizer, Claude Skills and Awesome Agent Skills each have a scene that shows what the tool does, where the three plugins shared one slash-command picture. `SCENES` in `scripts/cards/tools.py` maps a tool to its scene; every other tool keeps the picture of its kind
+- Publications: reviews and talks sit side by side over the recognition list, which runs in two columns, so no panel is half empty. The phone card is unchanged
+- The two-up project and sample cards are shown at 412px (400 before), closer to the edges of the full-width cards, and still two a row in a 1280px window
+- Community page: seven tools that had no kind or a cut description now have both
+
 ## [4.23.2] - 2026-12-31
 
 Changed:

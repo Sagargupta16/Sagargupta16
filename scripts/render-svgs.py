@@ -96,10 +96,10 @@ HEADERS = [
 ]
 
 # The community cards shown on the profile, in this order (three rows of three);
-# every tool is on COMMUNITY.md. orrery leads; the next two are his most-starred.
+# every tool is on COMMUNITY.md. The first three are his most-starred.
 COMMUNITY_TOP = [
-    "orrery",
     "awesome-mcp-servers",
+    "awesome-agent-skills",
     "claude-cost-optimizer",
     "skillcheck",
     "svg-forge",
@@ -126,6 +126,13 @@ TOOL_KINDS = {
     "bedrock-multi-model-mcp": "MCP SERVER",
     "mcp-toolkit": "MCP SERVER",
     "awesome-mcp-servers": "CURATED LIST",
+    "awesome-agent-skills": "CURATED LIST",
+    "craftsmanship": "AGENT SKILLS",
+    "foreman": "CLAUDE CODE PLUGIN",
+    "farrier": "CLAUDE CODE PLUGIN",
+    "tidemark": "CLAUDE CODE PLUGIN",
+    "zoetrope": "CLAUDE CODE PLUGIN",
+    "selfhub": "MCP SERVER",
     "deploy-guide": "GUIDE",
     "agent-recipes": "AGENT SKILLS",
     "ai-git-hooks": "CLI",
@@ -150,7 +157,7 @@ CARD_SUMMARIES = {
     "gitscope": "Chrome extension and web dashboard for deep GitHub profile insights: a stat grid, activity heatmap, profile comparison and a leaderboard.",
     "ledger-sync": "Self-hosted personal finance dashboard with an AI chatbot that answers spending, tax and goal questions through read-only tool calls.",
     "leetcode-rating-predictor": "Predicts LeetCode contest rating changes with a dense neural network, lightweight NumPy inference, FastAPI and React.",
-    "blue-green-aws-terraform": "Zero-downtime blue-green deployments on AWS in Terraform: ECS on EC2 behind an ALB, shipped by CodePipeline with KMS-encrypted artifacts.",
+    "zero-downtime-deploys": "Blue-green releases on AWS in Terraform: ECS on EC2 behind an ALB, shipped by CodePipeline with KMS-encrypted artifacts.",
     "instagram-likes-leaderboard": "Browser tool that scans your Instagram posts to show your biggest fans, ghost followers and non-mutuals. No downloads or sign-ups.",
     "personal-portfolio": "My portfolio: a dark, data-driven React 19 site with live project screenshots, animated SVG covers and an ambient aurora background.",
     "selfhub": "MCP server that works as a personal memory hub: save notes, preferences, snippets and tasks from any MCP-enabled AI assistant.",
@@ -169,6 +176,12 @@ CARD_SUMMARIES = {
     "bedrock-multi-model-mcp": "MCP server for Amazon Bedrock: text, image, video and embeddings across Llama, Nova, Claude and more.",
     "mcp-toolkit": "Drop-in auth, caching, rate limiting, logging and CORS for MCP servers built on the TypeScript SDK.",
     "awesome-mcp-servers": "Curated list of Model Context Protocol servers, frameworks, clients and tutorials.",
+    "awesome-agent-skills": "Curated list of Agent Skills for Claude Code, Codex and Cursor, each one checked in CI.",
+    "craftsmanship": "Skills that teach any coding agent to plan first, confirm risky commands and prove its work.",
+    "foreman": "Claude Code plugin that splits a task, routes each part to the right agent and verifies once.",
+    "farrier": "Claude Code plugin that finds stale or conflicting instructions, repairs them and tests the result.",
+    "tidemark": "Claude Code plugin that shows how far along each request is and how long is left.",
+    "zoetrope": "Claude Code plugin that scripts, animates, scores and renders short videos from code.",
     "deploy-guide": "Step-by-step deployment guides for web apps, APIs and databases across common hosting platforms.",
     "agent-recipes": "Copy-paste recipes for any coding agent: tasks as skills, subagents, hooks and MCP configs.",
     "ai-git-hooks": "AI git hooks that review code, write commit messages and scan for security issues before you push.",
@@ -1494,8 +1507,8 @@ def render_readme(data: dict, ctx: dict) -> str:
         _header("projects"),
         # the lead sample is a full-width card on a row of its own
         *(_sample_cell(s) for s in lead),
-        _row([_sample_cell(s) for s in others], "400") if others else "",
-        _row([_project_cell(p) for p in ctx["projects"]], "400"),
+        _row([_sample_cell(s) for s in others], "412") if others else "",
+        _row([_project_cell(p) for p in ctx["projects"]], "412"),
         # no count, no button: a made-up number is worse than a missing link
         _button(PORTFOLIO_URL, "cta-portfolio.svg", f"View all {count} projects")
         if count

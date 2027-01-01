@@ -975,7 +975,7 @@ class CareerCardTests(unittest.TestCase):
             ("B", [("two", "2032")]),
             ("C", [("three", "2031")]),
         ]
-        for groups in (many, small, many[:2], [*small, ("D", [("four", "2030")])]):
+        for groups in (small, many[:2], [*small, ("D", [("four", "2030")])]):
             files = self.render(recognition=groups)
             svg = files["publications.svg"]
             found = panels(svg)
@@ -988,6 +988,25 @@ class CareerCardTests(unittest.TestCase):
                     bottoms[x] = max(bottoms.get(x, 0), y + h)
                 self.assertEqual(len({round(b, 1) for b in bottoms.values()}), 1)
                 self.assert_sound(files)
+
+    def test_short_groups_sit_over_a_long_one_in_two_columns(self) -> None:
+        items = [(f"Example recognition {n}", "2033") for n in range(7)]
+        groups = [
+            ("REVIEWS", [("Reviewed a guide", "2031")]),
+            ("TALKS", [("Spoke about drift", "2032")]),
+            ("PROGRAMS", items),
+        ]
+        files = self.render(recognition=groups)
+        svg = files["publications.svg"]
+        reviews, talks, programs = panels(svg)
+        self.assertEqual((reviews[1], reviews[3]), (talks[1], talks[3]))
+        self.assertEqual((programs[0], programs[2]), (24, 792))
+        self.assertGreater(programs[1], reviews[1] + reviews[3])
+        # every item once, in order, over two columns
+        shown = [s for s in spans(svg) if s[0].startswith("Example recognition")]
+        self.assertEqual([s[0] for s in shown], [text for text, _ in items])
+        self.assertEqual(len({s[1] for s in shown}), 2)
+        self.assert_sound(files)
 
     def test_one_lit_border_steps_from_panel_to_panel(self) -> None:
         for name, svg in self.files.items():

@@ -177,7 +177,7 @@ def portfolio_files() -> tuple[dict, dict, dict]:
             tool("skillcheck", "skillcheck"),
             tool("Claude Cost Optimizer", "claude-cost-optimizer"),
             tool("Awesome MCP Servers", "awesome-mcp-servers"),
-            tool("orrery", "orrery"),
+            tool("Awesome Agent Skills", "awesome-skills"),
         ],
         "open_source_contributions": [
             {
@@ -290,7 +290,7 @@ def data_fixture() -> dict:
         "github": {
             "stars": 12,
             "repo_stars": {
-                "orrery": 7,
+                "awesome-skills": 7,
                 "awesome-mcp-servers": 88,
                 "itr-agent": 10,
                 "deploy-guide": 3,
@@ -946,10 +946,10 @@ class ContextTests(unittest.TestCase):
         )
         self.assertEqual([t["top"] for t in tools], [True] * 9 + [False] * 2)
         by_slug = {t["slug"]: t for t in tools}
-        self.assertEqual(by_slug["orrery"]["kind"], "CLI")
-        self.assertEqual(by_slug["orrery"]["stars"], 7)
-        self.assertEqual(by_slug["orrery"]["npm_monthly"], 1793)
-        self.assertEqual(by_slug["orrery"]["repo"], "orrery")
+        listed = by_slug["awesome-agent-skills"]
+        self.assertEqual(listed["kind"], "CURATED LIST")
+        self.assertEqual(listed["stars"], 7)
+        self.assertEqual(listed["repo"], "awesome-skills")  # the repo, not the title
         self.assertEqual(by_slug["skillcheck"]["stars"], 0)  # unknown to the star map
         self.assertEqual(by_slug["skillcheck"]["npm_monthly"], 2070)
         self.assertIsNone(by_slug["itr-agent"]["npm_monthly"])  # under 100 a month
@@ -969,7 +969,7 @@ class ContextTests(unittest.TestCase):
         }
         self.assertTrue(set(renderer.TOOL_KINDS.values()) <= kinds)
         self.assertEqual(len(renderer.COMMUNITY_TOP), 9)  # three rows of three
-        self.assertEqual(renderer.COMMUNITY_TOP[0], "orrery")
+        self.assertEqual(renderer.COMMUNITY_TOP[0], "awesome-mcp-servers")
 
     def test_card_summaries_hold_no_counts_and_a_cut_one_warns(self):
         for slug in (
@@ -1387,15 +1387,15 @@ class ReadmeTests(unittest.TestCase):
             re.findall(r"assets/svg/(sample-[a-z0-9-]+)\.svg", pair),
             ["sample-org-governance", "sample-sagemaker-mlops"],
         )
-        self.assertEqual(pair.count('width="400"'), 2)
+        self.assertEqual(pair.count('width="412"'), 2)
         # the open-source summary carries the merged ledger and its search link
         oss = next(b for b in blocks if "assets/svg/oss.svg" in b)
         self.assertIn("is%3Amerged", oss)
         self.assertEqual(readme.count("is%3Amerged"), 1)
         self.assertEqual(sum("assets/svg/stack.svg" in b for b in blocks), 1)
         projects = next(b for b in blocks if "project-ledger-sync.svg" in b)
-        self.assertEqual(projects.count('width="400"'), 2)
-        tools = next(b for b in blocks if "tool-orrery.svg" in b)
+        self.assertEqual(projects.count('width="412"'), 2)
+        tools = next(b for b in blocks if "tool-awesome-mcp-servers.svg" in b)
         self.assertEqual(tools.count('width="270"'), 9)
         # cards only: no Markdown headings, lists or paragraphs outside the images
         for block in blocks[1:]:

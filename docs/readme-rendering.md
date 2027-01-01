@@ -111,7 +111,8 @@ README 383 to 626px, where a desktop card would shrink to 0.46-0.75x. Putting
 the phone card in the `<img>` also serves clients without `<picture>`, such as
 GitHub's mobile app. The AWS sample diagrams' phone layouts redraw the same
 diagram on a 320px grid and wrap the title and tags. The AgentCore sample is
-840 wide on its own row; the other two sit two-up at 400.
+840 wide on its own row; the other two, and the project cards, are drawn at 400 and
+shown two-up at 412, which fills the 831px column of a 1280px window.
 
 Text floor: 10.5px in every desktop and phone card, which holds about that size
 where each is shown (the README column is 831 to 846px from a 1280px window up,

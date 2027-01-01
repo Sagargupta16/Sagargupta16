@@ -32,17 +32,18 @@ LONG_DASHES = (chr(0x2013), chr(0x2014))
 CLOCK = {2, 3, 4, 6, 12, 24}  # the loop lengths the page clock allows, in seconds
 ANIMATIONS = (f"{SVG}animate", f"{SVG}animateTransform")
 SCENES = {
+    "orrery",
     "kalchar",
     "gitscope",
     "ledger-sync",
     "leetcode-rating-predictor",
-    "blue-green-aws-terraform",
+    "zero-downtime-deploys",
     "instagram-likes-leaderboard",
     "personal-portfolio",
     "selfhub",
 }
 # the covers that clear something and build it again
-BUILD_SCENES = {"gitscope", "ledger-sync", "leetcode-rating-predictor"}
+BUILD_SCENES = {"orrery", "gitscope", "ledger-sync", "leetcode-rating-predictor"}
 
 
 def project(slug: str = "kalchar", **changes: object) -> dict:
@@ -611,7 +612,7 @@ class LaneRules(unittest.TestCase):
             moment += 0.01
 
     def test_blue_green_shows_the_pipeline(self) -> None:
-        for name, svg in render(project("blue-green-aws-terraform")).items():
+        for name, svg in render(project("zero-downtime-deploys")).items():
             stage = projects.Stage(name.endswith("-mobile.svg"))
             cover = [span for span in spans(svg) if span[3] <= stage.h]
             names = [span[0] for span in cover]

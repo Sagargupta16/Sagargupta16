@@ -85,6 +85,8 @@ one that two modules would define the same way moves to the kit.
 - Palette: canvas `#0b1012`, one blue family, green only for live or ok, amber
   only for LeetCode and work waiting on review. Cards are flat: one fill and
   one hairline border, no gradient, glow or sheen on the cards in the new look.
+  The picture band of a project, sample or tool card is navy (`COVER`), and shares
+  of one whole, such as the languages, step down the blue `RAMP`.
 - Type: mono micro-labels (10.5px desktop, 11.5px phone) and sans for
   everything a person reads as a sentence.
 - Clock: every loop lasts 2, 3, 4, 6, 12 or 24 s, so cards that sit together
@@ -111,7 +113,16 @@ README 383 to 626px, where a desktop card would shrink to 0.46-0.75x. Putting
 the phone card in the `<img>` also serves clients without `<picture>`, such as
 GitHub's mobile app. The AWS sample diagrams' phone layouts redraw the same
 diagram on a 320px grid and wrap the title and tags. The AgentCore sample is
-840 wide on its own row; the other two sit two-up at 400.
+840 wide on its own row; the other two, and the project cards, are drawn at 400 and
+shown two-up.
+
+GitHub keeps a `width` on a `<source>`, so each grid is sized per breakpoint. On
+the desktop a card is a share of the column (`TWO_UP` 49.5%, `THREE_UP` 32.8%), so a
+row's outer edges meet the full-width cards' at any window size. Below 1012px the
+project cards are 412 wide at most, and the tool cards are 270 from 544px up and
+the full width on a phone. CSS could space the rows, but GitHub strips it, so
+`kit.gutter()` adds clear space under each grid card: 4px on the desktop, which
+matches the 4.4px space between two cards in a row, and 10px on the phone.
 
 Text floor: 10.5px in every desktop and phone card, which holds about that size
 where each is shown (the README column is 831 to 846px from a 1280px window up,

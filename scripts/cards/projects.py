@@ -1648,13 +1648,150 @@ def _cover_memory(stage: Stage, project: dict) -> str:
     return "".join(out)
 
 
+# ---------------------------------------------------------------- orrery: a spec becomes a diagram
+# Portfolio DiagramScene: a short YAML spec is read top to bottom and comes out
+# as a cloud diagram: a boundary with its corner tile, a dashed region in it,
+# service tiles and right-angle edges, with a packet on each path. The loop
+# opens on the finished diagram and holds it, then clears it, reads the spec
+# again and lays the diagram back out in under 5 s.
+_SERVICES = {  # line work centred on 0 0, about 12 wide
+    "user": "M-5 6Q0 -1 5 6M-2.6 -3.4a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0",
+    "api": "M-2.5 -4.5L-6 0L-2.5 4.5M2.5 -4.5L6 0L2.5 4.5",
+    "function": "M-4.5 -5.5H-2L4.5 5.5M-0.4 -1.8L-4.5 5.5",
+    "table": "M-5.5 -3.5V3.5A5.5 2 0 0 0 5.5 3.5V-3.5A5.5 2 0 0 0 -5.5 -3.5A5.5 2 0 0 0 5.5 -3.5",
+    "queue": "M-5.5 -4H5.5M-5.5 0H5.5M-5.5 4H5.5",
+}
+
+
+def _cover_diagram(stage: Stage, project: dict) -> str:
+    clear, x0, y0, x1, y1 = stage.clear, stage.x0, stage.y0, stage.x1, stage.y1
+    spec_w, half = (72, 10) if stage.phone else (92, 10)
+    spec_x1 = x0 + spec_w
+    cloud = spec_x1 + (42 if stage.phone else 58)
+    region = (cloud + 8, y0 + 22, x1 - cloud - 16, y1 - y0 - 30)
+    left, right = region[0] + 18, region[0] + region[2] - 18
+    middle = (left + right) / 2
+    upper, lower = region[1] + 15, region[1] + region[3] - 15
+    level = (upper + lower) / 2
+    user = ((spec_x1 + cloud) / 2, level)
+    api, elbow = (left, level), (left + middle) / 2
+    tiles = [
+        ("api", api),
+        ("function", (middle, upper)),
+        ("queue", (middle, lower)),
+        ("table", (right, upper)),
+        ("function", (right, lower)),
+    ]
+
+    # the spec: keys in blue, their items indented under them, and the line that reads it
+    rule, step = y0 + 25, (y1 - y0 - 34) / 5
+    out = [
+        _panel(x0, y0, spec_w, y1 - y0, 7)
+        + stage.label(x0 + 9, y0 + 16.5, "YAML", kit.BLUE_LIGHT)
+        + _wire(f"M{_n(x0)} {_n(rule)}H{_n(spec_x1)}")
+    ]
+    for row, (key, width) in enumerate(
+        ((True, 0.34), (False, 0.42), (False, 0.3), (True, 0.42), (False, 0.36))
+    ):
+        y = rule + 8 + row * step
+        if key:
+            out.append(_bar(x0 + 9, y - 2, spec_w * width, 4, kit.BLUE_EDGE))
+        else:
+            out.append(
+                _bar(x0 + 16, y - 1.75, 9, 3.5, W55)
+                + _bar(x0 + 29, y - 1.75, spec_w * width, 3.5, W30)
+            )
+    reading = (clear + 0.4, clear + 1.4)
+    out.append(
+        f'<g opacity="0">{_fade(_window(reading[0] - 0.2, reading[1], 0.2))}<g>'
+        + _move(
+            [
+                (reading[0], (0, 0)),
+                (reading[1] + 0.2, (0, 4 * step)),
+                (reading[1] + 0.21, (0, 0)),
+            ]
+        )
+        + _rect(x0 + 1, rule + 1, spec_w - 2, 14, 0, TINT_STRONG)
+        + "</g></g>"
+    )
+
+    # the spec's port into the cloud boundary, over the user's head
+    port = Route(_line((spec_x1, y0 + 9), (cloud, y0 + 9)))
+    out.append(_wire(port.d) + _beam(port, [_trip(clear + 1.4, clear + 1.8)], px=10))
+
+    def shown(at: float, body: str) -> str:
+        return f"<g>{_fade(_back(clear, at, 0.3))}{body}</g>"
+
+    corner = 12
+    # the frame the diagram lands in stays as an outline, so the cover is never empty
+    out.append(
+        _rect(cloud, y0, x1 - cloud, y1 - y0, 3, "none", kit.HAIR_STRONG)
+        + _rect(*region, 3, "none", kit.HAIR_STRONG, ' stroke-dasharray="3 3"')
+        + shown(
+            clear + 1.8,
+            _rect(
+                cloud, y0, x1 - cloud, y1 - y0, 3, "rgba(37,99,235,0.06)", kit.BLUE_EDGE
+            )
+            + _rect(cloud, y0, corner, corner, 0, kit.BLUE_EDGE)
+            + stage.label(cloud + corner + 7, y0 + 14, "CLOUD", kit.BLUE_LIGHT),
+        )
+        + shown(
+            clear + 2.0,
+            _rect(*region, 3, "none", W30, ' stroke-dasharray="3 3"'),
+        )
+    )
+
+    # the edges: the request path to the table, and the queue's own branch
+    request = Route(
+        _line(user, (elbow, level)),
+        _line((elbow, level), (elbow, upper)),
+        _line((elbow, upper), (right, upper)),
+    )
+    branch = Route(
+        _line(api, (elbow, level)),
+        _line((elbow, level), (elbow, lower)),
+        _line((elbow, lower), (right, lower)),
+    )
+    heads = "".join(
+        _wire(f"M{_n(x - half - 5)} {_n(y - 3)}l4 3l-4 3", W55, 1.2)
+        for _, (x, y) in tiles
+    )
+    out.append(
+        shown(clear + 2.8, _wire(request.d, W30) + _wire(branch.d, W30) + heads)
+        + _beam(request, [_trip(0.8, 2.4), _trip(clear + 3.2, clear + 4.8)], px=11)
+        + _beam(branch, [_trip(1.4, 2.7), _trip(clear + 3.8, clear + 5.1)], px=11)
+    )
+
+    def service(name: str, at: tuple, fill: str, edge: str, ink: str) -> str:
+        x, y = at
+        return (
+            _rect(x - half, y - half, 2 * half, 2 * half, 4, kit.BG)
+            + _rect(x - half, y - half, 2 * half, 2 * half, 4, fill, edge)
+            + f'<path d="{_SERVICES[name]}" transform="translate({_n(x)} {_n(y)})" fill="none" '
+            f'stroke="{ink}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>'
+        )
+
+    out.append(
+        shown(clear + 1.8, service("user", user, kit.WELL, W30, W55))
+        + "".join(
+            shown(
+                clear + 2.2 + 0.12 * order,
+                service(name, at, kit.BLUE_TINT, kit.BLUE_EDGE, kit.BLUE_LIGHT),
+            )
+            for order, (name, at) in enumerate(tiles)
+        )
+    )
+    return "".join(out)
+
+
 # ---------------------------------------------------------------- the card
 COVERS = {
+    "orrery": _cover_diagram,
     "kalchar": _cover_gallery,
     "gitscope": _cover_extension,
     "ledger-sync": _cover_ledger,
     "leetcode-rating-predictor": _cover_predictor,
-    "blue-green-aws-terraform": _cover_bluegreen,
+    "zero-downtime-deploys": _cover_bluegreen,
     "instagram-likes-leaderboard": _cover_leaderboard,
     "personal-portfolio": _cover_portfolio,
     "selfhub": _cover_memory,
@@ -1779,7 +1916,7 @@ def _card(project: dict, phone: bool, rows: int = 0, index: int = 0) -> str:
     scene = COVERS.get(project["slug"], _cover_generic)
     cover = (
         '<g clip-path="url(#card)"><g clip-path="url(#cover)">'
-        + _rect(0, 0, w, top, 0, kit.CARD)
+        + _rect(0, 0, w, top, 0, kit.COVER)
         + f'<rect width="{w}" height="{top}" fill="url(#dots)"/>'
         + scene(stage, project)
         + "</g>"

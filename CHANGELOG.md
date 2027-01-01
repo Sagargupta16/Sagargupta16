@@ -2,6 +2,22 @@
 
 All notable changes to this profile README repository.
 
+## [4.24.0] - 2026-12-31
+
+Changed:
+
+- orrery has a cover of its own: a YAML spec is read line by line and lands as a cloud diagram with a request running through it. It had the generic tech-list cover since it moved to the featured projects
+- Zero-Downtime Deploys shows its blue-green scene again. The scene and the summary were keyed by the project's old name, so the renamed card had fallen back to the generic cover and a description cut with "..."
+- Awesome Agent Skills, the second most-starred repo, joins the community tools, and the grid is three full rows of three again (it was eight cards since orrery left it)
+- svg-forge, Claude Cost Optimizer, Claude Skills and Awesome Agent Skills each have a scene that shows what the tool does, where the three plugins shared one slash-command picture. `SCENES` in `scripts/cards/tools.py` maps a tool to its scene; every other tool keeps the picture of its kind
+- Publications: reviews and talks sit side by side over the recognition list, which runs in two columns, so no panel is half empty. The phone card is unchanged
+- The project, sample and tool grids line up with the full-width cards at every desktop window size (they sat 9 to 14px inside them), and the gap between rows matches the gap between cards. On a phone the tool cards take the full width, like every other card (270px before)
+- Project, sample and tool covers sit on navy `#0e1b2e` instead of near-black, so the scenes stand out from the card
+- Tech stack: all four lanes share one six-column grid, so tiles line up down the card
+- GitHub and LeetCode cards keep the same 24px margin as the other cards. The language bar steps through the blue family in place of GitHub's yellow, pink, purple and green, and the desktop LeetCode bars are amber like the phone's
+- Star and download chips on the tool cards match the ones on the project cards
+- Community page: seven tools that had no kind or a cut description now have both
+
 ## [4.23.2] - 2026-12-31
 
 Changed:

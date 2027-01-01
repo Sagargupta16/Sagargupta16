@@ -18,6 +18,7 @@ from html import escape
 BG = "#0b1012"  # every card's surface
 CARD = "#0f171c"  # panels and tiles inside a card
 RAISED = "#131d24"  # a selected or lifted tile
+COVER = "#0e1b2e"  # the picture band of a project, sample or tool card: navy, so tiles on it read
 BLUE = "#2563eb"  # fills, rails, the primary button
 BLUE_EDGE = "#3b82f6"  # outlines on a blue tint (4.3:1 and up)
 BLUE_LIGHT = "#60a5fa"  # labels, links, the moving highlight
@@ -29,6 +30,8 @@ AMBER = "#f59e0b"
 INK = "#f3f4f6"  # titles and values
 BODY = "rgba(255,255,255,0.78)"  # sentences
 META = "rgba(255,255,255,0.62)"  # captions; 4.5:1 and up on BG and CARD
+# Shares of one whole, largest first: the blue family from deep to pale, then slate for the tail.
+RAMP = ("#2563eb", "#3b82f6", "#60a5fa", "#93c5fd", "#bfdbfe", "#64748b")
 HAIR = "rgba(255,255,255,0.09)"  # a card's border
 HAIR_STRONG = "rgba(255,255,255,0.14)"  # a tile's border, tracks, rails at rest
 HAIR_FILL = "rgba(255,255,255,0.03)"
@@ -154,6 +157,19 @@ def svg_open(w: float, h: float, label: str) -> str:
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w:g}" height="{h:g}" viewBox="0 0 {w:g} {h:g}" '
         f'role="img" aria-label="{escape(label)}">'
+    )
+
+
+def gutter(svg: str, room: float) -> str:
+    """The card with `room` clear pixels under it, the gap to the next row of a grid.
+
+    GitHub strips the CSS that would space the rows, so the gap is part of the image.
+    """
+    return re.sub(
+        r'(<svg [^>]*? height=")([\d.]+)(" viewBox="0 0 [\d.]+ )([\d.]+)',
+        lambda m: f"{m[1]}{float(m[2]) + room:g}{m[3]}{float(m[4]) + room:g}",
+        svg,
+        count=1,
     )
 
 

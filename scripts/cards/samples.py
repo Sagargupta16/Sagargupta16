@@ -1302,7 +1302,7 @@ def card(sample: dict, phone: bool, rows: int = 0, height: float = 0) -> str:
     h = max(height, foot.height)
     band = (
         '<g clip-path="url(#card)">'
-        + _rect(0, 0, w, cover, 0, kit.CARD)
+        + _rect(0, 0, w, cover, 0, kit.COVER)
         + f'<rect width="{w}" height="{cover}" fill="url(#dots)"/>'
         + body
         + f'<path d="M0 {cover}H{w}" stroke="{kit.HAIR_STRONG}"/>'

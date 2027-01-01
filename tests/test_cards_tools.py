@@ -208,7 +208,7 @@ class SnapshotTests(unittest.TestCase):
             self.assertTrue(renderer.CARD_FILE.fullmatch(name), name)
 
     def test_every_file_is_a_270px_card(self):
-        # the README gives both sources width="270", so the phone twin is 270 wide too
+        # the README shows the phone twin at 270 on a tablet, two to a row
         for _, _, root, _ in self.each():
             width, height = size(root)
             self.assertEqual(width, tools.WIDTH)
@@ -420,7 +420,8 @@ class SnapshotTests(unittest.TestCase):
 
     def test_the_motif_follows_the_kind(self):
         for entry in CTX["tools"]:
-            expected = tools.MOTIFS.get(entry["kind"], tools.FALLBACK)[0]
+            by_kind = tools.MOTIFS.get(entry["kind"], tools.FALLBACK)
+            expected = tools.SCENES.get(entry["slug"], by_kind)[0]
             for phone in (False, True):
                 self.assertEqual(
                     motif_name(parse(FILES[name_of(entry, phone)])), expected
@@ -501,7 +502,7 @@ class RuleTests(unittest.TestCase):
                 self.assertEqual(len(stars), 1)
                 (chip,) = traction_row(starred, layout)
                 self.assertEqual(chip["text"], "10")
-                self.assertEqual(chip["fill"], kit.SKY)
+                self.assertEqual(chip["fill"], kit.INK)
                 self.assertTrue(starred.attrib["aria-label"].endswith(" 10 stars."))
 
     def test_star_count_is_exact(self):
@@ -776,6 +777,13 @@ class RuleTests(unittest.TestCase):
                         id(p) for p in group.iter() for c in p if c.tag in ANIMATIONS
                     }
                     self.assertLessEqual(len(animated), 12)
+
+    def test_a_scene_of_its_own_wins_over_the_kind(self):
+        for slug, (name, _) in tools.SCENES.items():
+            for phone in (False, True):
+                with self.subTest(slug=slug, phone=phone):
+                    root = card(tool(slug=slug, kind="CLI"), phone)
+                    self.assertEqual(motif_name(root), name)
 
     def test_two_tools_of_one_kind_never_share_a_cover(self):
         """The run, the tool call, the slash command and the check list each carry the

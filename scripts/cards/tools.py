@@ -11,7 +11,7 @@
 # The strip on top is a small preview motif picked by the tool's kind: a
 # workflow run for a GitHub Action, a tool call for an MCP server, a slash
 # command for a Claude Code plugin, a check list for a CLI, stacked rows for
-# a list or a guide. The run, the call, the command and the check list carry
+# a list or a guide. A tool in SCENES has a scene of its own instead. The run, the call, the command and the check list carry
 # the tool's own name, so two tools of one kind never show the same picture.
 # Each runs once every 6 s and is poster-safe: the
 # elements' own attributes hold the finished frame, the loop clears it,
@@ -53,7 +53,7 @@ LIGHT_45 = "rgba(96,165,250,0.45)"
 # The strip and the panels in it (kit.WELL) are tints, not solids: over the
 # card's BG the strip lands on kit.CARD and a panel back on BG, and each one's
 # edge is its hairline, so a contrast check reads them as surfaces and not as graphics.
-STRIP = "rgba(24,39,51,0.3)"
+STRIP = kit.COVER
 
 
 class Layout(NamedTuple):
@@ -204,7 +204,7 @@ def traction_width(tool: dict, layout: Layout) -> float:
 def traction(tool: dict, right: float, y: float, layout: Layout) -> str:
     """The star chip, then the npm chip, ending at `right`; a chip that is not drawn takes no room."""
     x, height, out = right - traction_width(tool, layout), layout.badge_height, []
-    fill, stroke = f"{kit.SKY}14", f"{kit.SKY}55"
+    fill, stroke = kit.HAIR_FILL, kit.HAIR_STRONG
     baseline = y + height / 2 + layout.micro * 0.36
     if shows_stars(tool):
         width, scale = _star_width(tool["stars"], layout), STAR_DRAWN / STAR_WIDTH
@@ -217,7 +217,7 @@ def traction(tool: dict, right: float, y: float, layout: Layout) -> str:
                 baseline,
                 f"{tool['stars']:,}",
                 layout.micro,
-                kit.SKY,
+                kit.INK,
                 "m",
             )
         )
@@ -225,7 +225,7 @@ def traction(tool: dict, right: float, y: float, layout: Layout) -> str:
     if content := npm_label(tool):
         out.append(
             kit.chip(
-                x, y, content, kit.SKY, layout.micro, height, BADGE_PAD, fill, stroke
+                x, y, content, kit.INK, layout.micro, height, BADGE_PAD, fill, stroke
             )[0]
         )
     return "".join(out)
@@ -693,6 +693,181 @@ def _guide(s: Strip, tool: dict) -> str:
     )
 
 
+def _forge(s: Strip, tool: dict) -> str:
+    """svg-forge: a curve draws itself between its own tags, anchor by anchor, and a light rides it."""
+    left, right = "<svg>", "</svg>"
+    a = s.x0 + _code(left, s.micro) + 14
+    b = s.x1 - _code(right, s.micro) - 14
+    pitch, lift = (b - a) / 3, (18 if s.phone else 16)
+    anchors = [(a + k * pitch, s.cy + (lift if k % 2 else -lift) / 2) for k in range(4)]
+    reach = pitch * 0.5
+    d = f"M{_n(a)} {_n(anchors[0][1])}" + "".join(
+        f"C{_n(x0 + reach)} {_n(y0)} {_n(x1 - reach)} {_n(y1)} {_n(x1)} {_n(y1)}"
+        for (x0, y0), (x1, y1) in itertools.pairwise(anchors)
+    )
+    draw_at, draw_for, ride_at = 0.7, 1.8, 3.2
+    handles = "".join(
+        _wire(f"M{_n(x - reach * 0.6)} {_n(y)}H{_n(x + reach * 0.6)}", LIGHT_30)
+        + "".join(
+            f'<circle cx="{_n(x + side * reach * 0.6)}" cy="{_n(y)}" r="2" fill="{kit.BLUE_LIGHT}"/>'
+            for side in (-1, 1)
+        )
+        for x, y in anchors[1:3]
+    )
+    points = "".join(
+        s.back(
+            _rect(x - 3.5, y - 3.5, 7, 7, 1.5, kit.BG, kit.BLUE_LIGHT),
+            draw_at + draw_for * k / 3,
+        )
+        for k, (x, y) in enumerate(anchors)
+    )
+    return (
+        s.label(s.x0, s.cy, left, kit.META, cls="c")
+        + s.label(s.x1, s.cy, right, kit.META, "end", "c")
+        + s.back(handles, draw_at + draw_for)
+        + f'<path d="{d}" fill="none" stroke="{kit.BLUE_EDGE}" stroke-width="2" stroke-linecap="round" '
+        'pathLength="1" stroke-dasharray="1 3" stroke-dashoffset="0">'
+        + s.anim(
+            "stroke-dashoffset",
+            [(CLEAR, 0), (CLEAR + 0.2, 1.1), (draw_at, 1.1), (draw_at + draw_for, 0)],
+        )
+        + "</path>"
+        + f'<path d="{d}" fill="none" stroke="{kit.INK}" stroke-width="2" stroke-linecap="round" '
+        'pathLength="100" stroke-dasharray="7 113" stroke-dashoffset="10">'
+        + s.anim("stroke-dashoffset", [(ride_at, 10), (ride_at + 1.5, -103)])
+        + "</path>"
+        + points
+    )
+
+
+def _cost(s: Strip, tool: dict) -> str:
+    """The cost optimizer: what each turn used to cost stays as an outline, and turn by turn the bar drops."""
+    turns, name = 8, "COST"
+    arrow_x = s.x1 - _mono(name, s.micro) / 2
+    room = s.w - _mono(name, s.micro) - 26
+    gap = 7
+    width = (room - gap * (turns - 1)) / turns
+    foot, tall = s.h - 13, s.h - 26
+    out = [_wire(f"M{_n(s.x0)} {_n(foot + 0.5)}H{_n(s.x0 + room)}")]
+    for k in range(turns):
+        x = s.x0 + k * (width + gap)
+        before = tall * (0.42 + 0.58 * k / (turns - 1))
+        after = before * (0.62 - 0.03 * k)
+        cut = 1.3 + 0.28 * k
+        out.append(
+            _rect(x, foot - before, width, before, 3, "none", kit.HAIR_STRONG)
+            + s.flash(
+                _rect(x, foot - before, width, before, 3, LIGHT_30, LIGHT_60), 0.4, cut
+            )
+            + _rect(x, foot - after, width, after, 3, kit.BLUE_EDGE)
+        )
+    top = s.cy - 15
+    down = f"M{_n(arrow_x)} {_n(top)}v14m-5 -5l5 5l5 -5"
+    return (
+        "".join(out)
+        + _wire(down, LIGHT_60, 2)
+        + s.flash(_wire(down, kit.INK, 2), 1.3, 3.6)
+        + s.label(s.x1, s.cy + 14, name, kit.META, "end")
+    )
+
+
+# A plugin tile's glyph, line work centred on 0 0: a branch, a box, a slash, a tick, a list and a plus.
+_PLUGS = (
+    "M-3 -5V5M-3 1Q4 1 4 -4",
+    "M-5 -2.5L0 -5L5 -2.5V2.5L0 5L-5 2.5ZM-5 -2.5L0 0L5 -2.5M0 0V5",
+    "M3 -5L-3 5",
+    "M-4.5 0.2l3 3l6 -6.4",
+    "M-4.5 -3.5H4.5M-4.5 0H4.5M-4.5 3.5H1",
+    "M0 -4.5V4.5M-4.5 0H4.5",
+)
+
+
+def _shelf(s: Strip, tool: dict) -> str:
+    """The plugin marketplace: two shelves of plugins, picked up column by column by a passing light."""
+    columns, side = 7, (26 if s.phone else 23)
+    pitch = (s.w - side) / (columns - 1)
+    between = 8 if s.phone else 7
+    top = s.cy - side - between / 2
+    # the glyphs repeat every six tiles, so the two shelves never show one glyph above itself
+    picked = {1, 4, 9, 12}
+    out = []
+
+    def tile(index: int, fill: str, edge: str, ink: str) -> str:
+        row, column = divmod(index, columns)
+        x, y = s.x0 + column * pitch, top + row * (side + between)
+        return _rect(x, y, side, side, 6, fill, edge) + (
+            f'<path d="{_PLUGS[index % len(_PLUGS)]}" transform="translate({_n(x + side / 2)} '
+            f'{_n(y + side / 2)})" fill="none" stroke="{ink}" stroke-width="1.4" '
+            'stroke-linecap="round" stroke-linejoin="round"/>'
+        )
+
+    for index in range(2 * columns):
+        if index in picked:
+            out.append(tile(index, kit.BLUE_TINT, kit.BLUE_EDGE, kit.BLUE_LIGHT))
+        else:
+            out.append(tile(index, kit.WELL, kit.HAIR_STRONG, kit.META))
+    for column in range(columns):
+        lit = "".join(
+            tile(column + row * columns, kit.BLUE, kit.BLUE_LIGHT, kit.INK)
+            for row in (0, 1)
+        )
+        out.append(s.flash(lit, 0.5 + 0.45 * column, 0.95 + 0.45 * column))
+    return "".join(out)
+
+
+def _vetted(s: Strip, tool: dict) -> str:
+    """The checked skills list: a line reads three SKILL.md files, and each one it has read is ticked."""
+    sheets, gap, fold = 3, 10, 9
+    width = (s.w - gap * (sheets - 1)) / sheets
+    top, foot = 11, s.h - 11
+    start, stop = 0.7, 2.9
+    out = []
+    for k in range(sheets):
+        x = s.x0 + k * (width + gap)
+        d = (
+            f"M{_n(x + 4)} {top}H{_n(x + width - fold)}l{fold} {fold}V{_n(foot - 4)}q0 4 -4 4"
+            f"H{_n(x + 4)}q-4 0 -4 -4V{top + 4}q0 -4 4 -4Z"
+        )
+        read = start + (stop - start) * (x + width - s.x0) / s.w
+        line = top + 13 + s.micro * 0.5
+        out.append(
+            f'<path d="{d}" fill="{kit.WELL}" stroke="{kit.HAIR_STRONG}"/>'
+            + s.back(
+                f'<path d="{d}" fill="{kit.BLUE_TINT}" stroke="{kit.BLUE_EDGE}"/>'
+                + _tick(x + width - 13, foot - 12, 6),
+                read,
+            )
+            + s.label(x + 8, top + 13, "SKILL.md", kit.INK, cls="c")
+            + _bar(x + 8, line + 9, width * 0.5)
+            + _bar(x + 8, line + 17, width * 0.36, fill=W12)
+        )
+    travel = s.w
+    reader = _rect(s.x0 - 1, 6, 2, s.h - 12, 1, kit.SKY)
+    return (
+        "".join(out)
+        + f'<g opacity="0">{s.fade(_window(start - 0.2, stop, 0.2))}<g>'
+        + s.anim(
+            "transform",
+            [
+                (start, "0 0"),
+                (stop, f"{_n(travel)} 0"),
+                (stop + 0.3, f"{_n(travel)} 0"),
+                (stop + 0.31, "0 0"),
+            ],
+            "translate",
+        )
+        + reader
+        + "</g></g>"
+    )
+
+
+# slug -> (motif name, drawing): the tools with a scene of their own, whatever their kind
+SCENES = {
+    "svg-forge": ("forge", _forge),
+    "claude-cost-optimizer": ("cost", _cost),
+    "claude-skills": ("shelf", _shelf),
+    "awesome-agent-skills": ("vetted", _vetted),
+}
 # kind -> (motif name, drawing); a kind not listed gets the list
 MOTIFS = {
     "GITHUB ACTION": ("run", _run),
@@ -708,7 +883,7 @@ FALLBACK = ("list", _list)
 
 
 def motif(tool: dict) -> tuple:
-    return MOTIFS.get(kind(tool), FALLBACK)
+    return SCENES.get(tool.get("slug")) or MOTIFS.get(kind(tool), FALLBACK)
 
 
 # ---------------------------------------------------------------- the card

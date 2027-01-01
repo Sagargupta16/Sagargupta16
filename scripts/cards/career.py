@@ -998,16 +998,32 @@ def _group_height(rows: list, p: Pubs) -> float:
 
 
 def _group(
-    title: str, rows: list, x: float, y: float, w: float, h: float, p: Pubs
+    title: str,
+    rows: list,
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    p: Pubs,
+    column: float = 0,
 ) -> str:
-    """One group's panel: its title over a rule, then a row per item with its year on the right."""
+    """One group's panel: its title over a rule, then a row per item with its year on the right.
+
+    `column` is the width the rows take when they share the panel with a second column.
+    """
     edge = x + w - p.inset
     out = [
         _panel(x, y, w, h),
         kit.text(x + p.inset, y + 26, title.upper(), p.micro, kit.BLUE_LIGHT, "m"),
         f'<path d="M{x + p.inset:g} {y + 38:g}H{edge:g}" stroke="{kit.HAIR_STRONG}"/>',
     ]
-    cy = y + 58
+    out.append(_rows(rows, x, y + 58, column or w, p))
+    return "".join(out)
+
+
+def _rows(rows: list, x: float, cy: float, w: float, p: Pubs) -> str:
+    """A run of items under each other, a hairline between them and each year on the right."""
+    edge, out = x + w - p.inset, []
     for index, (lines, year) in enumerate(rows):
         if index:
             rule = cy - p.gap + 9
@@ -1019,6 +1035,42 @@ def _group(
             out.append(kit.text(edge, cy, year, p.micro, kit.META, "m", "end"))
         cy += p.lead * (len(lines) - 1) + p.gap
     return "".join(out)
+
+
+def _shelves(groups: list, p: Pubs) -> tuple[list, list, float] | None:
+    """Short groups side by side over one long group that runs in two columns, on desktop.
+
+    A group of one or two items beside a long one leaves its panel mostly
+    empty; here every panel is as tall as what it holds. Returns (panels, their
+    boxes in order, bottom), or None when the groups do not have that shape:
+    one last group of four items or more after one to three shorter ones.
+    """
+    if p.phone or not 2 <= len(groups) <= 4 or len(groups[-1][1]) < 4:
+        return None
+    *short, (title, items) = groups
+    if any(len(entries) >= 4 for _, entries in short):
+        return None
+    width = (p.content - p.between * (len(short) - 1)) / len(short)
+    drawn = [_items(entries, width, p) for _, entries in short]
+    tall = max(_group_height(rows, p) for rows in drawn)
+    out, boxes = [], []
+    for index, ((name, _), rows) in enumerate(zip(short, drawn)):
+        x = p.pad + index * (width + p.between)
+        out.append(_group(name, rows, x, p.top, width, tall, p))
+        boxes.append((x, p.top, width, tall))
+    # the long group's columns meet where the panels above it part, each inset like a panel
+    y, half = p.top + tall + p.between, p.content / 2
+    rows = _items(items, half, p)
+    height, cut = min(  # the split that leaves the two columns nearest one height
+        (max(_group_height(rows[:at], p), _group_height(rows[at:], p)), at)
+        for at in range(1, len(rows))
+    )
+    out.append(
+        _group(title, rows[:cut], p.pad, y, p.content, height, p, half)
+        + _rows(rows[cut:], p.pad + half, y + 58, half, p)
+    )
+    boxes.append((p.pad, y, p.content, height))
+    return out, boxes, y + height - p.top
 
 
 def _arrange(groups: list, p: Pubs, measure) -> list[list[tuple[int, float]]]:
@@ -1071,23 +1123,27 @@ def _publications_card(groups: list, label: str, phone: bool) -> str:
             rows[(index, width)] = _items(groups[index][1], width, p)
         return _group_height(rows[(index, width)], p)
 
-    columns = _arrange(groups, p, measure) if groups else []
-    tall = [
-        sum(measure(i, w) for i, w in column) + p.between * (len(column) - 1)
-        for column in columns
-    ]
-    bottom = max(tall, default=0)
-    # every column ends on one line: a shorter column shares the difference among its panels
-    placed = []
-    x = p.pad
-    for column, used in zip(columns, tall):
-        grow = (bottom - used) / len(column)
-        y = p.top
-        for index, width in column:
-            height = measure(index, width) + grow
-            placed.append((index, x, y, width, height))
-            y += height + p.between
-        x += column[0][1] + p.between
+    placed, drawn, bottom = [], [], 0.0
+    if shelves := _shelves(groups, p):
+        drawn, boxes, bottom = shelves
+        placed = [(index, *box) for index, box in enumerate(boxes)]
+    else:
+        columns = _arrange(groups, p, measure) if groups else []
+        tall = [
+            sum(measure(i, w) for i, w in column) + p.between * (len(column) - 1)
+            for column in columns
+        ]
+        bottom = max(tall, default=0)
+        # every column ends on one line: a shorter column shares the difference among its panels
+        x = p.pad
+        for column, used in zip(columns, tall):
+            grow = (bottom - used) / len(column)
+            y = p.top
+            for index, width in column:
+                height = measure(index, width) + grow
+                placed.append((index, x, y, width, height))
+                y += height + p.between
+            x += column[0][1] + p.between
     placed.sort()
     height = round(p.top + bottom + (16 if phone else 20)) if groups else 48
 
@@ -1111,8 +1167,12 @@ def _publications_card(groups: list, label: str, phone: bool) -> str:
     slot = loop / max(count, 1)
     lights = []
     for order, (index, x, y, width, height_) in enumerate(placed):
-        title, _ = groups[index]
-        body = _group(title, rows[(index, width)], x, y, width, height_, p)
+        if drawn:
+            body = drawn[index]
+        else:
+            body = _group(
+                groups[index][0], rows[(index, width)], x, y, width, height_, p
+            )
         out.append(kit.group(0.1 + order * kit.STAGGER * 1.5, body))
         if count > 1:
             # one lit border steps from panel to panel, in reading order; the first is lit at rest

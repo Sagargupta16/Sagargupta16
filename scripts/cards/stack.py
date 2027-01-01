@@ -84,6 +84,7 @@ PHONE_ROWS = 2  # the most tile rows a lane shows on the phone; the rest is a +N
 # A row's tiles widen together to end flush on the right, to this many times
 # their own width at most; a sparse row stays left-aligned instead.
 STRETCH = 1.6
+COLUMNS = 6  # the desktop's tile grid, see grid()
 SWEEP = 1.2  # seconds the light takes to cross a lane's tiles
 FADE = 0.3
 
@@ -110,7 +111,7 @@ class Layout:
         self.box = 18  # the slot, and a monogram's box
         self.tile_h = 28 if phone else 30
         self.tile_pad = 7 if phone else 10
-        self.icon_gap = 5 if phone else 8
+        self.icon_gap = 5 if phone else 6
         self.gap = 5 if phone else 6  # between tiles, and between rows
         self.inset = 8 if phone else 9  # a lane panel's padding
         self.node_r = 9 if phone else 10
@@ -376,6 +377,39 @@ def arrange(
     return rows, hidden
 
 
+def grid(tools: list[tuple], room: float, size: Layout) -> list[list[dict]] | None:
+    """One lane's tiles on the card's shared columns, so their edges line up from lane to lane.
+
+    The first tiles take two cells each to fill what the last row would leave
+    empty, so every row ends flush. None when a lane is too short for that or
+    a name does not fit its cells.
+    """
+    spare = -len(tools) % COLUMNS
+    if spare > COLUMNS // 2:
+        return None
+    cell = (room - size.gap * (COLUMNS - 1)) / COLUMNS
+    rows, at = [[]], 0
+    for index, (name, slug, *_) in enumerate(tools):
+        if at == COLUMNS:
+            rows, at = [*rows, []], 0
+        span = 2 if index < spare else 1
+        width = span * cell + (span - 1) * size.gap
+        # a name may come closer to the edge here than a free tile's pad, not to 4px
+        if size.tile_width(str(name)) - 2 * (size.tile_pad - 4) > width:
+            return None
+        rows[-1].append(
+            {
+                "name": str(name),
+                "slug": slug,
+                "more": False,
+                "x": at * (cell + size.gap),
+                "w": width,
+            }
+        )
+        at += span
+    return rows
+
+
 # ---------------------------------------------------------------- timing
 def _n(value: float, places: int = 1) -> str:
     text = f"{value:.{places}f}".rstrip("0").rstrip(".")
@@ -559,7 +593,9 @@ def _card(lanes: list[tuple], icon, phone: bool) -> str:
     panels, body, clips, nodes_y = [], [], [], []
     y = size.top
     for index, (lane, tools) in enumerate(lanes):
-        rows, _ = arrange(tools, room, size, PHONE_ROWS if phone else 0)
+        rows = None if phone else grid(tools, room, size)
+        if rows is None:
+            rows, _ = arrange(tools, room, size, PHONE_ROWS if phone else 0)
         rows_h = len(rows) * size.tile_h + (len(rows) - 1) * size.gap
         lines = labels[index]
         label_h = (len(lines) - 1) * size.leading
